@@ -1,0 +1,107 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import QuoteForm from "../../components/QuoteForm.astro";
+import { siteConfig } from "../../../site.config";
+import { cities } from "../../data/cities";
+import { homeServiceGrid } from "../../data/services";
+import { breadcrumbSchema, faqSchema, localBusinessSchema } from "../../lib/schema";
+
+export function getStaticPaths() {
+  return cities.map((city) => ({
+    params: { city: city.slug },
+    props: { city },
+  }));
+}
+
+const { city } = Astro.props;
+const jsonLd = [
+  localBusinessSchema(),
+  faqSchema(city.faqs),
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Service Areas", path: "/service-areas/" },
+    { name: city.name, path: `/service-areas/${city.slug}/` },
+  ]),
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: `Stone fabrication and installation in ${city.name}`,
+    provider: { "@type": "LocalBusiness", name: siteConfig.businessName },
+    areaServed: city.name,
+  },
+];
+---
+
+<BaseLayout
+  title={city.title}
+  description={city.description}
+  canonicalPath={`/service-areas/${city.slug}/`}
+  jsonLd={jsonLd}
+>
+  <section class="section page-hero-copy">
+    <div class="container reveal">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> / <a href="/service-areas/">Service Areas</a> / <span>{city.name}</span>
+      </nav>
+      <p class="eyebrow">{city.region}</p>
+      <h1 class="display display--lg">Luxury stone fabrication in {city.name}</h1>
+      <p class="lede">{city.intro}</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/contact/">Get a Free Estimate in {city.name}</a>
+        <a class="btn btn--outline" href={`tel:${siteConfig.phoneTel}`}>Call {siteConfig.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container editorial reveal">
+      <div>
+        <p class="eyebrow">Local focus</p>
+        <h2 class="display display--md">What we install in {city.name}</h2>
+        <ul class="stack-list">
+          {city.highlights.map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="lede">{city.localNote}</p>
+      </div>
+      <div>
+        <p class="eyebrow">Core services</p>
+        <div class="city-list" style="grid-template-columns: 1fr;">
+          {homeServiceGrid.map((service) => (
+            <a href={service.href}>
+              <strong>{service.shortTitle}</strong>
+              <span>{service.summary}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container reveal">
+      <div class="section-head">
+        <p class="eyebrow">FAQ · {city.name}</p>
+        <h2 class="display display--md">Local questions, straight answers.</h2>
+      </div>
+      <div class="faq-list">
+        {city.faqs.map((faq) => (
+          <details class="faq-item">
+            <summary>{faq.question}</summary>
+            <p>{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container" style="display:grid; gap: var(--space-6);">
+      <div>
+        <p class="eyebrow">{city.name}</p>
+        <h2 class="display display--lg">Start your {city.name} stone project.</h2>
+        <p class="lede">Free estimate. Talk to Bossman Eddie directly.</p>
+      </div>
+      <QuoteForm variant="dark" id={`quote-${city.slug}`} />
+    </div>
+  </section>
+</BaseLayout>

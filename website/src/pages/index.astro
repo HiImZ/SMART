@@ -1,0 +1,213 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Picture from "../components/Picture.astro";
+import QuoteForm from "../components/QuoteForm.astro";
+import { siteConfig } from "../../site.config";
+import { images, imagePaths } from "../data/images";
+import { homeServiceGrid } from "../data/services";
+import { homeFaqs } from "../data/faq";
+import { cities } from "../data/cities";
+import { localBusinessSchema, faqSchema } from "../lib/schema";
+
+const title = `Marble & Quartzite Countertops in the San Fernando Valley | ${siteConfig.businessName}`;
+const description =
+  "Luxury stone, installed by craftsmen. Marble, quartzite, and custom slab fabrication for kitchens, baths, fireplaces, and feature walls across the Valley, Los Angeles, and Beverly Hills.";
+
+const featured = [
+  { image: images.heroHome, href: "/projects/", label: "Feature walls" },
+  { image: images.island, href: "/projects/", label: "Kitchen islands" },
+  { image: images.fireplace, href: "/projects/", label: "Fireplaces" },
+];
+
+const process = [
+  { title: "Consult", text: "Talk through the space, timeline, and the look you want—with Bossman Eddie when you prefer." },
+  { title: "Slab selection", text: "Choose marble, quartzite, granite, or quartz that fits the room and how you live." },
+  { title: "Template", text: "Precise on-site measurement after cabinets are set—so the stone fits the first time." },
+  { title: "Fabricate", text: "Cut, polish, miter, and finish in the shop with clean edges and careful grain matching." },
+  { title: "Install", text: "Protected jobsites, careful handling, and a finished install you’ll want to show off." },
+];
+
+const jsonLd = [localBusinessSchema(), faqSchema(homeFaqs)];
+const heroPaths = imagePaths(images.heroHome.slug);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/"
+  jsonLd={jsonLd}
+  preloadHero={heroPaths}
+>
+  <Hero
+    image={images.heroHome}
+    brand={siteConfig.businessName}
+    title="Luxury Stone, Installed by Craftsmen."
+    lede="Marble, quartzite, and custom slab stone for homes across the Valley, Los Angeles, and Beverly Hills."
+    preload
+    primaryCta={{ href: "/contact/", label: "Get a Free Estimate" }}
+    secondaryCta={{ href: "/projects/", label: "View Our Work" }}
+  />
+
+  <div class="trust-strip" role="list">
+    <div class="trust-strip__item" role="listitem">
+      <div class="trust-strip__label">Licensed & Insured</div>
+      <div class="trust-strip__meta">CSLB {siteConfig.cslbLicense}</div>
+    </div>
+    <div class="trust-strip__item" role="listitem">
+      <div class="trust-strip__label">Free Estimates</div>
+      <div class="trust-strip__meta">Talk to Bossman Eddie</div>
+    </div>
+    <div class="trust-strip__item" role="listitem">
+      <div class="trust-strip__label">Valley-based</div>
+      <div class="trust-strip__meta">Serving LA & Beverly Hills</div>
+    </div>
+    <div class="trust-strip__item" role="listitem">
+      <div class="trust-strip__label">Residential & Commercial</div>
+      <div class="trust-strip__meta">Homes, designers & builders</div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Featured work</p>
+        <h2 class="display display--lg">Real projects. Real slab stone.</h2>
+        <p class="lede">A few finished installs—bookmatched walls, waterfall islands, and fireplace surrounds crafted for Los Angeles homes.</p>
+      </div>
+      <div class="editorial" style="grid-template-columns: none;">
+        <div class="services-grid reveal" style="background: transparent; border: 0; gap: 1rem;">
+          {featured.map((item) => (
+            <a class="service-link" href={item.href} style="background: transparent;">
+              <div class="service-link__media media-frame">
+                <Picture image={item.image} sizes="(max-width:700px) 100vw, 33vw" />
+              </div>
+              <div class="service-link__body" style="padding-left: 0;">
+                <h3 class="service-link__title">{item.label}</h3>
+                <p class="service-link__text">View the project gallery →</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Services</p>
+        <h2 class="display display--lg">Interior slab stone, end to end.</h2>
+        <p class="lede">Fabrication and installation for kitchens, baths, fireplaces, feature walls, and custom bars.</p>
+      </div>
+      <div class="services-grid reveal">
+        {homeServiceGrid.map((service) => (
+          <a class="service-link" href={service.href}>
+            <div class="service-link__media media-frame">
+              <Picture image={images[service.image]} sizes="(max-width:700px) 100vw, 33vw" />
+            </div>
+            <div class="service-link__body">
+              <h3 class="service-link__title">{service.shortTitle}</h3>
+              <p class="service-link__text">{service.summary}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--outline" href="/services/">Explore all services</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">How it works</p>
+        <h2 class="display display--lg">A clear path from consult to install.</h2>
+      </div>
+      <div class="process reveal">
+        {process.map((step) => (
+          <div class="process__step">
+            <h3 class="process__title">{step.title}</h3>
+            <p class="process__text">{step.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container editorial reveal">
+      <div class="media-frame" style="aspect-ratio: 4/5;">
+        <Picture image={images.craftsman} sizes="(max-width:900px) 100vw, 50vw" />
+      </div>
+      <div>
+        <p class="eyebrow">Service areas</p>
+        <h2 class="display display--lg">Valley roots. Westside reach.</h2>
+        <p class="lede">
+          From Woodland Hills to Beverly Hills, we fabricate and install for luxury homeowners, designers, architects, and builders.
+        </p>
+        <div class="city-cloud" style="margin-top: 1.5rem;">
+          {cities.slice(0, 10).map((city) => (
+            <a href={`/service-areas/${city.slug}/`}>{city.name}</a>
+          ))}
+          <a href="/service-areas/">All service areas</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container reveal">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="display display--lg">Quick answers before you call.</h2>
+      </div>
+      <div class="faq-list">
+        {homeFaqs.map((faq) => (
+          <details class="faq-item">
+            <summary>{faq.question}</summary>
+            <p>{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--outline" href="/faq/">Read the full FAQ</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="reviews-placeholder reveal">
+        <p class="eyebrow">Reviews</p>
+        <h2 class="display display--md" style="font-size: clamp(1.8rem, 1.3rem + 1.5vw, 2.4rem);">
+          Reviews coming soon
+        </h2>
+        <p class="lede" style="margin-inline: auto;">
+          We’re gathering verified Google reviews for this site. Ask us for current references when you request your estimate.
+        </p>
+        {siteConfig.googleReviewsUrl ? (
+          <div class="btn-row" style="justify-content: center;">
+            <a class="btn btn--outline" href={siteConfig.googleReviewsUrl} rel="noopener noreferrer">See us on Google</a>
+          </div>
+        ) : (
+          <p style="margin-top: 1rem; color: var(--color-stone); font-size: var(--text-sm);">Google listing link placeholder — add in site.config</p>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" id="estimate">
+    <div class="container" style="display:grid; gap: var(--space-6);">
+      <div class="reveal">
+        <p class="eyebrow">Free estimate</p>
+        <h2 class="display display--lg">Ready when you are.</h2>
+        <p class="lede">Tell us about your kitchen, bath, or feature wall. Talk to Bossman Eddie directly.</p>
+      </div>
+      <div class="reveal">
+        <QuoteForm variant="dark" id="home-quote" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

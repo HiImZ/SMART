@@ -1,0 +1,106 @@
+---
+import { siteConfig } from "../../site.config";
+import { cityNames } from "../data/cities";
+import { services } from "../data/services";
+
+type Props = {
+  variant?: "light" | "dark";
+  prefillService?: string;
+  id?: string;
+};
+
+const { variant = "light", prefillService = "", id = "quote-form" } = Astro.props;
+const serviceOptions = services.map((s) => s.shortTitle);
+---
+
+<form
+  class="form"
+  id={id}
+  data-quote-form
+  data-demo-mode={siteConfig.formDemoMode ? "true" : "false"}
+  data-endpoint={siteConfig.formEndpoint}
+  novalidate
+>
+  <div class="form-success" data-form-success tabindex="-1">
+    <p class="eyebrow">Request received</p>
+    <h3 class="display display--md" style="font-size: 2rem;">Thank you — we’ll be in touch.</h3>
+    <p class="lede" style={variant === "dark" ? "color: rgba(255,255,255,0.8)" : undefined}>
+      {siteConfig.formDemoMode
+        ? "Demo mode: your message wasn’t sent to a live inbox yet. When the form endpoint is connected in site.config, submissions will go straight to the shop."
+        : "Someone from the team — often Bossman Eddie — will follow up shortly."}
+    </p>
+  </div>
+
+  <div class="form__fields">
+    <div class="form__grid">
+      <div class="field">
+        <label for={`${id}-name`}>Name</label>
+        <input id={`${id}-name`} name="name" type="text" autocomplete="name" required />
+        <span class="error">Please enter your name.</span>
+      </div>
+      <div class="field">
+        <label for={`${id}-phone`}>Phone</label>
+        <input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" inputmode="tel" required />
+        <span class="error">Please enter a phone number.</span>
+      </div>
+      <div class="field">
+        <label for={`${id}-email`}>Email</label>
+        <input id={`${id}-email`} name="email" type="email" autocomplete="email" required />
+        <span class="error">Please enter a valid email.</span>
+      </div>
+      <div class="field">
+        <label for={`${id}-city`}>City</label>
+        <select id={`${id}-city`} name="city" required>
+          <option value="">Select a city</option>
+          {cityNames.map((city) => <option value={city}>{city}</option>)}
+          <option value="Other">Other</option>
+        </select>
+        <span class="error">Please select a city.</span>
+      </div>
+      <div class="field">
+        <label for={`${id}-service`}>Service</label>
+        <select id={`${id}-service`} name="service" required value={prefillService || undefined}>
+          <option value="">Select a service</option>
+          {serviceOptions.map((s) => (
+            <option value={s}>{s}</option>
+          ))}
+          <option value="Not sure yet">Not sure yet</option>
+        </select>
+        <span class="error">Please select a service.</span>
+      </div>
+      <div class="field">
+        <label for={`${id}-contact`}>Preferred contact</label>
+        <select id={`${id}-contact`} name="preferredContact" required>
+          <option value="Phone">Phone</option>
+          <option value="Text">Text</option>
+          <option value="Email">Email</option>
+        </select>
+      </div>
+      <div class="field field--full">
+        <label for={`${id}-details`}>Project details</label>
+        <textarea
+          id={`${id}-details`}
+          name="details"
+          required
+          placeholder="Kitchen island, primary bath wall, fireplace — share what you’re planning."
+        ></textarea>
+        <span class="error">Please share a short project description.</span>
+      </div>
+      <div class="field field--full">
+        <label for={`${id}-photo`}>Optional photo</label>
+        <input id={`${id}-photo`} name="photo" type="file" accept="image/*" />
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class={`btn ${variant === "dark" ? "btn--bronze" : "btn--primary"}`} type="submit">
+        Request Free Estimate
+      </button>
+      <a class={`btn ${variant === "dark" ? "btn--ghost" : "btn--outline"}`} href={`tel:${siteConfig.phoneTel}`}>
+        Call {siteConfig.phoneDisplay}
+      </a>
+    </div>
+    <p style="margin: 0.75rem 0 0; font-size: var(--text-sm); opacity: 0.8;">
+      Prefer to talk? Text or call Bossman Eddie directly.
+    </p>
+  </div>
+</form>

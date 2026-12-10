@@ -1,0 +1,104 @@
+---
+import { siteConfig } from "../../site.config";
+
+const path = Astro.url.pathname;
+
+const links = [
+  { href: "/services/", label: "Services" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/about/", label: "About" },
+  { href: "/service-areas/", label: "Service Areas" },
+  { href: "/faq/", label: "FAQ" },
+  { href: "/contact/", label: "Contact" },
+];
+
+function isCurrent(href: string) {
+  if (href === "/") return path === "/";
+  return path.startsWith(href);
+}
+---
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <a class="wordmark" href="/" aria-label={`${siteConfig.businessName} home`}>
+      <span class="wordmark__primary">
+        <span class="wordmark__full">El Mencho</span>
+        <span class="wordmark__short">{siteConfig.shortName}</span>
+      </span>
+      <span class="wordmark__secondary">Stoneworks LA</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary">
+      {links.map((link) => (
+        <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn--primary header-cta" href="/contact/">Free Estimate</a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        data-menu-toggle
+      >
+        <span class="visually-hidden">Open menu</span>
+        <span class="menu-toggle__bars" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" data-mobile-nav>
+  <div class="mobile-nav__top">
+    <a class="wordmark" href="/">
+      <span class="wordmark__primary">{siteConfig.shortName}</span>
+      <span class="wordmark__secondary">Stoneworks LA</span>
+    </a>
+    <button class="menu-toggle" type="button" data-menu-close aria-label="Close menu">
+      <span class="menu-toggle__bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+    </button>
+  </div>
+  <nav aria-label="Mobile">
+    {links.map((link) => (
+      <a href={link.href}>{link.label}</a>
+    ))}
+  </nav>
+  <div class="mobile-nav__cta">
+    <a class="btn btn--primary" href="/contact/">Free Estimate</a>
+    <a class="btn btn--outline" href={`tel:${siteConfig.phoneTel}`}>Call {siteConfig.phoneDisplay}</a>
+  </div>
+</div>
+
+<style>
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .wordmark__short {
+    display: none;
+  }
+  @media (max-width: 420px) {
+    .wordmark__full {
+      display: none;
+    }
+    .wordmark__short {
+      display: inline;
+    }
+  }
+</style>

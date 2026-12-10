@@ -1,0 +1,106 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Picture from "../../components/Picture.astro";
+import { siteConfig } from "../../../site.config";
+import { images } from "../../data/images";
+import { projects, projectCategories } from "../../data/projects";
+import { breadcrumbSchema, localBusinessSchema } from "../../lib/schema";
+
+const title = `Stone Project Gallery | ${siteConfig.businessName}`;
+const description =
+  "Browse custom marble and quartzite kitchens, bathrooms, fireplaces, feature walls, and bars fabricated by El Mencho Stoneworks LA.";
+
+const jsonLd = [
+  localBusinessSchema(),
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Projects", path: "/projects/" },
+  ]),
+  {
+    "@context": "https://schema.org",
+    "@type": "ImageGallery",
+    name: "El Mencho Stoneworks LA Project Gallery",
+    description,
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/projects/" jsonLd={jsonLd}>
+  <Hero
+    image={images.island}
+    eyebrow="Projects"
+    title="Work that shows the stone."
+    lede="An editorial look at recent fabrications—filter by room, open any image in the lightbox."
+    short
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="gallery-filters" role="toolbar" aria-label="Filter projects">
+        {projectCategories.map((cat, i) => (
+          <button
+            class="chip"
+            type="button"
+            data-filter={cat.id}
+            aria-pressed={i === 0 ? "true" : "false"}
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="gallery" data-gallery>
+        {projects.map((project) => {
+          const image = images[project.image];
+          return (
+            <button
+              class="gallery__item"
+              type="button"
+              data-gallery-item
+              data-category={project.category}
+              data-caption={`${project.title} — ${project.caption}`}
+              aria-label={`Open ${project.title}`}
+            >
+              <div class="media-frame">
+                <Picture image={image} sizes="(max-width:700px) 100vw, 33vw" />
+              </div>
+              <div class="gallery__caption">
+                <strong>{project.title}</strong>
+                <div>{project.caption}</div>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <div
+    class="lightbox"
+    data-lightbox
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-label="Project image"
+  >
+    <div class="lightbox__inner">
+      <button class="lightbox__close" type="button" data-lightbox-close aria-label="Close">×</button>
+      <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="Previous">‹</button>
+      <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="Next">›</button>
+      <img data-lightbox-img alt="" width="1600" height="1200" />
+      <p class="lightbox__caption" data-lightbox-caption></p>
+    </div>
+  </div>
+
+  <section class="cta-band">
+    <div class="container">
+      <p class="eyebrow">Your project</p>
+      <h2 class="display display--lg">Have a space in mind?</h2>
+      <p class="lede">Send photos and we’ll help you see what’s possible in stone.</p>
+      <div class="btn-row">
+        <a class="btn btn--bronze" href="/contact/">Get a Free Estimate</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

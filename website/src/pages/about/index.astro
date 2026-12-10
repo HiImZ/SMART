@@ -1,0 +1,114 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Picture from "../../components/Picture.astro";
+import { siteConfig } from "../../../site.config";
+import { images } from "../../data/images";
+import { breadcrumbSchema, localBusinessSchema } from "../../lib/schema";
+
+const title = `Meet Bossman Eddie | About ${siteConfig.businessName}`;
+const description =
+  "Meet Bossman Eddie of El Mencho Stoneworks LA—luxury slab stone fabricated and installed with precision for Valley, Los Angeles, and Beverly Hills homes.";
+
+const jsonLd = [
+  localBusinessSchema(),
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "About", path: "/about/" },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/about/" jsonLd={jsonLd}>
+  <Hero
+    image={images.barStraight}
+    eyebrow="About"
+    title="Meet Bossman Eddie"
+    lede="Craftsmanship, precision, and treating every home like his own—that’s the standard behind El Mencho Stoneworks LA."
+    short
+  />
+
+  <section class="section">
+    <div class="container editorial reveal">
+      <div>
+        <p class="eyebrow">Owner</p>
+        <h2 class="display display--lg">A craftsman’s name on the work.</h2>
+        <div class="prose">
+          <p>
+            Bossman Eddie built El Mencho Stoneworks LA around a simple idea: luxury stone should look extraordinary and
+            install cleanly—no drama, no shortcuts, no “good enough” seams. Whether it’s a waterfall island in Encino or a
+            bookmatched wall in Beverly Hills, the expectation is the same.
+          </p>
+          <p>
+            You’ll find him close to the work—helping clients and designers choose the right slab, checking templates, and
+            making sure fabrication details hold up when the stone arrives on site. The goal isn’t a flashy pitch. It’s a
+            finished room that feels inevitable.
+          </p>
+          <p>
+            Homeowners, designers, architects, and builders across {siteConfig.serviceRegionLabel} work with the shop
+            because the process is clear and the install is respectful of the house.
+          </p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/contact/">Talk to Bossman Eddie directly</a>
+        </div>
+      </div>
+      <div class="media-frame" style="aspect-ratio: 4/5;">
+        <Picture image={images.wetBar} sizes="(max-width:900px) 100vw, 50vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container editorial editorial--flip reveal">
+      <div class="media-frame" style="aspect-ratio: 5/4;">
+        <Picture image={images.slabs} sizes="(max-width:900px) 100vw, 50vw" />
+      </div>
+      <div>
+        <p class="eyebrow">Materials</p>
+        <h2 class="display display--md">The slab comes first.</h2>
+        <p class="lede">
+          Marble for movement and classic luxury. Quartzite for natural drama with everyday strength. Granite for proven
+          resilience. Quartz when consistency and low maintenance matter most. We help you choose with the room—and the
+          people who use it—in mind.
+        </p>
+        <ul class="stack-list">
+          <li>Bookmatched pairs selected for feature walls and statement baths</li>
+          <li>Edge profiles from eased to waterfall miters</li>
+          <li>Honest talk about sealing, care, and what photographs vs. what lives well</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container editorial reveal">
+      <div>
+        <p class="eyebrow">Craftsmanship</p>
+        <h2 class="display display--md">Precision you can see up close.</h2>
+        <p class="lede">
+          Templating after cabinets are ready. Fabrication that respects grain direction. Installs that protect floors and
+          millwork. The unfinished moments stay in the shop—the home gets the finished stone.
+        </p>
+        <p class="lede">
+          We don’t invent years-in-business badges or awards on this site. The proof is in the slabs on the wall and the
+          way the crew shows up.
+        </p>
+      </div>
+      <div class="media-frame" style="aspect-ratio: 4/5;">
+        <Picture image={images.craftsman} sizes="(max-width:900px) 100vw, 50vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container">
+      <p class="eyebrow">Start a project</p>
+      <h2 class="display display--lg">Bring us the room. We’ll bring the stone.</h2>
+      <div class="btn-row">
+        <a class="btn btn--bronze" href="/contact/">Get a Free Estimate</a>
+        <a class="btn btn--ghost" href="/projects/">View Our Work</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

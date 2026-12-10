@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import { siteConfig } from "../../../site.config";
+import { images } from "../../data/images";
+import { cities } from "../../data/cities";
+import { breadcrumbSchema, localBusinessSchema } from "../../lib/schema";
+
+const title = `Service Areas | Stone Fabrication Across LA & the Valley | ${siteConfig.businessName}`;
+const description =
+  "El Mencho Stoneworks LA serves Woodland Hills, Calabasas, Encino, Sherman Oaks, Beverly Hills, Bel Air, Brentwood, Malibu, and more.";
+
+const jsonLd = [
+  localBusinessSchema(),
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Service Areas", path: "/service-areas/" },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/service-areas/" jsonLd={jsonLd}>
+  <Hero
+    image={images.slabs}
+    eyebrow="Service areas"
+    title="Local stone for the Valley, Los Angeles, and Beverly Hills."
+    lede="Choose your city for tailored project notes, services, and a direct path to a free estimate."
+    short
+  />
+
+  <section class="section">
+    <div class="container reveal">
+      <div class="section-head">
+        <p class="eyebrow">Where we work</p>
+        <h2 class="display display--lg">Neighborhoods we know.</h2>
+        <p class="lede">
+          Every city page has unique copy—not filler—so you can see how we approach kitchens, baths, and feature walls where you live.
+        </p>
+      </div>
+      <div class="city-list">
+        {cities.map((city) => (
+          <a href={`/service-areas/${city.slug}/`}>
+            <strong>{city.name}</strong>
+            <span>{city.region}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container">
+      <p class="eyebrow">Nearby?</p>
+      <h2 class="display display--lg">Don’t see your city?</h2>
+      <p class="lede">Reach out anyway—many Los Angeles projects fall just outside this list.</p>
+      <div class="btn-row">
+        <a class="btn btn--bronze" href="/contact/">Request an estimate</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,51 @@
+---
+import { imagePaths, type SiteImage } from "../data/images";
+
+type Props = {
+  image: SiteImage;
+  class?: string;
+  sizes?: string;
+  loading?: "lazy" | "eager";
+  fetchpriority?: "high" | "low" | "auto";
+  /** When set, expects files like `{slug}-{width}.avif|webp|jpg` plus full-size `{slug}.*` */
+  responsiveWidths?: number[];
+};
+
+const {
+  image,
+  class: className = "",
+  sizes = "(max-width: 700px) 100vw, (max-width: 1200px) 80vw, 1200px",
+  loading = "lazy",
+  fetchpriority,
+  responsiveWidths,
+} = Astro.props;
+
+const paths = imagePaths(image.slug);
+const style = image.objectPosition ? `object-position: ${image.objectPosition}` : undefined;
+
+function buildSrcset(ext: "avif" | "webp" | "jpg") {
+  if (!responsiveWidths?.length) {
+    return ext === "jpg" ? paths.jpeg : paths[ext === "avif" ? "avif" : "webp"];
+  }
+  const parts = responsiveWidths.map((w) => `/images/${image.slug}-${w}.${ext} ${w}w`);
+  parts.push(`/images/${image.slug}.${ext === "jpg" ? "jpg" : ext} ${image.width}w`);
+  return parts.join(", ");
+}
+---
+
+<picture class={className}>
+  <source type="image/avif" srcset={buildSrcset("avif")} sizes={sizes} />
+  <source type="image/webp" srcset={buildSrcset("webp")} sizes={sizes} />
+  <img
+    src={paths.jpeg}
+    srcset={responsiveWidths?.length ? buildSrcset("jpg") : undefined}
+    alt={image.alt}
+    width={image.width}
+    height={image.height}
+    loading={loading}
+    decoding="async"
+    fetchpriority={fetchpriority}
+    style={style}
+    sizes={responsiveWidths?.length ? sizes : undefined}
+  />
+</picture>

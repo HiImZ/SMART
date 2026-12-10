@@ -1,0 +1,62 @@
+---
+import { siteConfig } from "../../site.config";
+
+type Props = {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  ogImage?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  preloadHero?: { avif: string; webp: string; jpeg: string };
+};
+
+const {
+  title,
+  description,
+  canonicalPath,
+  ogImage = "/images/og-share.jpg",
+  jsonLd,
+  preloadHero,
+} = Astro.props;
+
+const canonical = new URL(canonicalPath, siteConfig.siteUrl).toString();
+const og = new URL(ogImage, siteConfig.siteUrl).toString();
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="theme-color" content="#141414" />
+<meta name="generator" content={Astro.generator} />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={siteConfig.businessName} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={og} />
+<meta property="og:locale" content={siteConfig.locale} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={og} />
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/fonts/fonts.css" />
+{
+  preloadHero && (
+    <>
+      <link rel="preload" as="image" href={preloadHero.avif} type="image/avif" />
+      <link rel="preload" as="image" href={preloadHero.webp} type="image/webp" />
+    </>
+  )
+}
+
+{
+  jsonLd && (
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  )
+}
