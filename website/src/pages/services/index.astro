@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Picture from "../../components/Picture.astro";
+import { siteConfig } from "../../../site.config";
+import { images } from "../../data/images";
+import { services } from "../../data/services";
+import { breadcrumbSchema, localBusinessSchema, serviceSchema } from "../../lib/schema";
+
+const title = `Stone Fabrication Services in Los Angeles | ${siteConfig.businessName}`;
+const description =
+  "Marble countertops, waterfall islands, slab backsplashes, bookmatched feature walls, fireplace surrounds, vanities, and custom bars—fabricated and installed by El Mencho Stoneworks LA.";
+
+const jsonLd = [
+  localBusinessSchema(),
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services/" },
+  ]),
+  ...services.map((s) => serviceSchema({ title: s.title, description: s.description, href: s.href })),
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/services/" jsonLd={jsonLd}>
+  <Hero
+    image={images.heroServices}
+    eyebrow="Services"
+    title="Luxury slab stone for every room that matters."
+    lede="Precision fabrication and careful installation—from kitchen islands to bookmatched feature walls."
+    short
+    primaryCta={{ href: "/contact/", label: "Get a Free Estimate" }}
+  />
+
+  {services.map((service, index) => {
+    const img = images[service.image];
+    const flip = index % 2 === 1;
+    const quoteService = service.shortTitle;
+    return (
+      <section class="section" id={service.id}>
+        <div class={`container editorial ${flip ? "editorial--flip" : ""} reveal`}>
+          <div class="media-frame" style="aspect-ratio: 4/5; min-height: 22rem;">
+            <Picture image={img} sizes="(max-width:900px) 100vw, 50vw" />
+          </div>
+          <div>
+            <p class="eyebrow">0{index + 1}</p>
+            <h2 class="display display--md">{service.title}</h2>
+            <p class="lede">{service.description}</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href={`/contact/?service=${encodeURIComponent(quoteService)}`}>
+                Get a quote for this
+              </a>
+              <a class="btn btn--outline" href="/projects/">See related work</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <section class="cta-band">
+    <div class="container">
+      <p class="eyebrow">Next step</p>
+      <h2 class="display display--lg">Not sure which stone fits?</h2>
+      <p class="lede">We’ll walk you through marble, quartzite, granite, and quartz—honestly, with your kitchen in mind.</p>
+      <div class="btn-row">
+        <a class="btn btn--bronze" href="/contact/">Talk to Bossman Eddie</a>
+        <a class="btn btn--ghost" href="/faq/">Read the FAQ</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,61 @@
+---
+import Picture from "./Picture.astro";
+import type { SiteImage } from "../data/images";
+
+type Props = {
+  image: SiteImage;
+  eyebrow?: string;
+  brand?: string;
+  title: string;
+  lede?: string;
+  short?: boolean;
+  preload?: boolean;
+  primaryCta?: { href: string; label: string };
+  secondaryCta?: { href: string; label: string };
+};
+
+const {
+  image,
+  eyebrow,
+  brand,
+  title,
+  lede,
+  short = false,
+  preload = false,
+  primaryCta,
+  secondaryCta,
+} = Astro.props;
+---
+
+<section class:list={["hero", short && "hero--short"]} aria-label="Page hero">
+  <div class="hero__media">
+    <Picture
+      image={image}
+      loading={preload ? "eager" : "lazy"}
+      fetchpriority={preload ? "high" : "auto"}
+      sizes="100vw"
+      responsiveWidths={preload ? [640, 960, 1400] : undefined}
+    />
+    <div class="hero__overlay" aria-hidden="true"></div>
+  </div>
+  <div class="hero__content">
+    {eyebrow && <p class="eyebrow" style="color: var(--color-bronze);">{eyebrow}</p>}
+    {brand && <p class="hero__brand">{brand}</p>}
+    <h1 class="display display--xl">{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+    {(primaryCta || secondaryCta) && (
+      <div class="btn-row">
+        {primaryCta && (
+          <a class="btn btn--bronze" href={primaryCta.href}>
+            {primaryCta.label}
+          </a>
+        )}
+        {secondaryCta && (
+          <a class="btn btn--ghost" href={secondaryCta.href}>
+            {secondaryCta.label}
+          </a>
+        )}
+      </div>
+    )}
+  </div>
+</section>

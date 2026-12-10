@@ -1,0 +1,67 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import QuoteForm from "../../components/QuoteForm.astro";
+import { siteConfig } from "../../../site.config";
+import { breadcrumbSchema, localBusinessSchema } from "../../lib/schema";
+
+const title = `Get a Free Estimate | Contact ${siteConfig.businessName}`;
+const description =
+  "Request a free stone fabrication estimate in the San Fernando Valley, Los Angeles, or Beverly Hills. Call, text, or talk to Bossman Eddie directly.";
+
+const jsonLd = [
+  localBusinessSchema(),
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Contact", path: "/contact/" },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/contact/" jsonLd={jsonLd}>
+  <section class="section page-hero-copy">
+    <div class="container" style="display:grid; gap: var(--space-7);">
+      <div class="reveal">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a> / <span>Contact</span>
+        </nav>
+        <p class="eyebrow">Contact</p>
+        <h1 class="display display--lg">Get a free estimate.</h1>
+        <p class="lede">
+          Tell us about your project—or skip the form and talk to Bossman Eddie directly. Licensed & insured · CSLB {siteConfig.cslbLicense}.
+        </p>
+        <div class="btn-row contact-actions">
+          <a class="btn btn--primary" href={`tel:${siteConfig.phoneTel}`}>Call {siteConfig.phoneDisplay}</a>
+          <a class="btn btn--outline" href={`sms:${siteConfig.phoneSms}`}>Text us</a>
+          <a class="btn btn--outline" href={`mailto:${siteConfig.email}`}>Email</a>
+        </div>
+        <style>
+          .contact-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+          }
+          @media (min-width: 520px) {
+            .contact-actions {
+              grid-template-columns: repeat(3, minmax(0, auto));
+              justify-content: start;
+            }
+          }
+        </style>
+      </div>
+
+      <div class="reveal" style="display:grid; gap: 1rem; grid-template-columns: 1fr; ">
+        <div style="border: 1px solid var(--color-line); padding: 1.25rem; background: var(--color-bg-elevated);">
+          <strong style="display:block; font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 0.35rem;">Shop details</strong>
+          <p style="margin: 0; color: var(--color-ink-soft); font-size: var(--text-sm);">
+            {siteConfig.streetAddress}<br />
+            {siteConfig.addressLocality}, {siteConfig.addressRegion} {siteConfig.postalCode}<br />
+            {siteConfig.email}
+          </p>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <QuoteForm id="contact-quote" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

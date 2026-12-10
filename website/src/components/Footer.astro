@@ -1,0 +1,64 @@
+---
+import { siteConfig } from "../../site.config";
+import { cities } from "../data/cities";
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="wordmark" href="/">
+        <span class="wordmark__primary">El Mencho</span>
+        <span class="wordmark__secondary">Stoneworks LA</span>
+      </a>
+      <p class="lede" style="font-size: var(--text-base); margin-top: 1rem;">
+        {siteConfig.tagline} Marble, quartzite, and custom slab stone for homes across {siteConfig.serviceRegionLabel}.
+      </p>
+      <p style="margin-top: 1rem; font-size: var(--text-sm); color: var(--color-stone);">
+        Licensed &amp; Insured · CSLB {siteConfig.cslbLicense}
+      </p>
+    </div>
+    <div>
+      <h2>Explore</h2>
+      <ul>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="/projects/">Projects</a></li>
+        <li><a href="/about/">Meet Bossman Eddie</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+        <li><a href="/contact/">Get a Free Estimate</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Service Areas</h2>
+      <ul>
+        {cities.slice(0, 7).map((city) => (
+          <li>
+            <a href={`/service-areas/${city.slug}/`}>{city.name}</a>
+          </li>
+        ))}
+        <li><a href="/service-areas/">View all areas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li>
+          <a href={`tel:${siteConfig.phoneTel}`}>{siteConfig.phoneDisplay}</a>
+        </li>
+        <li>
+          <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+        </li>
+        <li>
+          <a href={`sms:${siteConfig.phoneSms}`}>Text Bossman Eddie</a>
+        </li>
+        <li>
+          {siteConfig.streetAddress}, {siteConfig.addressLocality}, {siteConfig.addressRegion}{" "}
+          {siteConfig.postalCode}
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-meta">
+    <span>© {new Date().getFullYear()} {siteConfig.businessName}</span>
+    <span>Talk to Bossman Eddie directly — free estimates.</span>
+  </div>
+</footer>
