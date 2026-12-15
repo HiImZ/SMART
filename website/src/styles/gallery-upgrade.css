@@ -378,14 +378,17 @@
 .lightbox-v2 {
   position: fixed;
   inset: 0;
-  z-index: 400;
+  z-index: 500;
   display: flex;
   align-items: stretch;
   justify-content: center;
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
+  touch-action: none;
+  overscroll-behavior: none;
   transition: opacity 0.3s ease, visibility 0.3s ease;
+  background: #0a0908;
 }
 
 .lightbox-v2.is-open {
@@ -397,7 +400,7 @@
 .lightbox-v2__scrim {
   position: absolute;
   inset: 0;
-  background: rgba(8, 7, 6, 0.94);
+  background: #0a0908;
 }
 
 .lightbox-v2__stage {
@@ -461,17 +464,17 @@
 
 .lightbox-v2__counter {
   margin: 0;
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.82);
   font-weight: 600;
 }
 
 .lightbox-v2__close {
   position: absolute;
-  top: calc(env(safe-area-inset-top, 0px) + 0.65rem);
-  right: calc(env(safe-area-inset-right, 0px) + 0.65rem);
+  top: calc(env(safe-area-inset-top, 0px) + 0.85rem);
+  right: calc(env(safe-area-inset-right, 0px) + 0.85rem);
   z-index: 3;
   min-width: 52px;
   min-height: 52px;
@@ -480,13 +483,14 @@
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(0, 0, 0, 0.65);
   color: #fff;
   font: inherit;
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
+  border-radius: 2px;
 }
 
 .lightbox-v2__close-label {

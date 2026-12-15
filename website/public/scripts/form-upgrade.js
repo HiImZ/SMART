@@ -196,9 +196,13 @@
         const heading = activePanel?.querySelector(".form-panel__title");
         if (heading instanceof HTMLElement) {
           if (!heading.hasAttribute("tabindex")) heading.tabIndex = -1;
-          heading.focus({ preventScroll: reduceMotion });
+          heading.focus({ preventScroll: true });
         } else {
-          fieldControl(activePanel?.querySelector(".field"))?.focus();
+          fieldControl(activePanel?.querySelector(".field"))?.focus({ preventScroll: true });
+        }
+        const nav = form.querySelector(".form-nav");
+        if (nav instanceof HTMLElement) {
+          nav.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
         }
       }
     };
@@ -282,7 +286,10 @@
         form.classList.add("is-success");
         const success = form.querySelector("[data-form-success]");
         success?.classList.add("is-visible");
-        if (success instanceof HTMLElement) success.focus();
+        if (success instanceof HTMLElement) {
+          success.focus({ preventScroll: true });
+          success.scrollIntoView({ block: "start", behavior: reduceMotion ? "auto" : "smooth" });
+        }
         announce("Request received");
       },
       true,
