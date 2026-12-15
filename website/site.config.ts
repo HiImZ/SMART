@@ -38,7 +38,7 @@ export const siteConfig = {
   formDemoMode: true,
 
   // Site
-  siteUrl: "https://valley-stone-tile.apps.grok.bot",
+  siteUrl: "https://valleys-best-marble.apps.grok.bot",
   locale: "en_US",
   serviceRegionLabel: "the San Fernando Valley, Los Angeles, and Beverly Hills",
 } as const;

@@ -2,7 +2,7 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://valley-stone-tile.apps.grok.bot", // publish slug; domain: valleysbestmarble.com
+  site: "https://valleys-best-marble.apps.grok.bot", // publish slug; domain: valleysbestmarble.com
   trailingSlash: "always",
   compressHTML: true,
   build: {
