@@ -2,7 +2,7 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://mencho-stone.apps.grok.bot",
+  site: "https://valley-stone-tile.apps.grok.bot",
   trailingSlash: "always",
   compressHTML: true,
   build: {
