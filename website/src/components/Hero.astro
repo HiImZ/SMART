@@ -37,14 +37,15 @@ const {
       responsiveWidths={preload ? [640, 960, 1400] : undefined}
     />
     <div class="hero__overlay" aria-hidden="true"></div>
+    <div class="hero__grain" aria-hidden="true"></div>
   </div>
   <div class="hero__content">
-    {eyebrow && <p class="eyebrow" style="color: var(--color-bronze);">{eyebrow}</p>}
-    {brand && <p class="hero__brand">{brand}</p>}
-    <h1 class="display display--xl">{title}</h1>
-    {lede && <p class="lede">{lede}</p>}
+    {eyebrow && <p class="eyebrow hero__reveal">{eyebrow}</p>}
+    {brand && <p class="hero__brand hero__reveal">{brand}</p>}
+    <h1 class="display display--xl hero__reveal">{title}</h1>
+    {lede && <p class="lede hero__reveal">{lede}</p>}
     {(primaryCta || secondaryCta) && (
-      <div class="btn-row">
+      <div class="btn-row hero__reveal">
         {primaryCta && (
           <a class="btn btn--bronze" href={primaryCta.href}>
             {primaryCta.label}
