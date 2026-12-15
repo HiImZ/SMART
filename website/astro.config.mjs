@@ -1,18 +1,15 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 
+// Set BASE via env for GitHub Pages builds; default root for local/tunnel demos.
+const base = process.env.PUBLIC_BASE || "/";
+
 export default defineConfig({
-  site: "https://el-mencho-stoneworks.example",
+  site: process.env.PUBLIC_SITE || "https://hiimz.github.io",
+  base,
   trailingSlash: "always",
   compressHTML: true,
   build: {
     inlineStylesheets: "auto",
-  },
-  vite: {
-    resolve: {
-      alias: {
-        "@site": new URL("./site.config.ts", import.meta.url).pathname,
-      },
-    },
   },
 });

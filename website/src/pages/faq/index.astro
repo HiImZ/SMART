@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { siteConfig } from "../../../site.config";
+import { withBase } from "../../lib/paths";
 import { fullFaqs } from "../../data/faq";
 import { breadcrumbSchema, faqSchema, localBusinessSchema } from "../../lib/schema";
 
@@ -22,7 +23,7 @@ const jsonLd = [
   <section class="page-hero-copy section">
     <div class="container reveal">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a> / <span>FAQ</span>
+        <a href={withBase("/")}>Home</a> / <span>FAQ</span>
       </nav>
       <p class="eyebrow">FAQ</p>
       <h1 class="display display--lg">Clear answers on stone, process, and care.</h1>
@@ -51,7 +52,7 @@ const jsonLd = [
       <h2 class="display display--lg">Ask Bossman Eddie.</h2>
       <p class="lede">A short call often clears up material and timeline questions faster than another round of searching.</p>
       <div class="btn-row">
-        <a class="btn btn--bronze" href="/contact/">Get a Free Estimate</a>
+        <a class="btn btn--bronze" href={withBase("/contact/")}>Get a Free Estimate</a>
         <a class="btn btn--ghost" href={`tel:${siteConfig.phoneTel}`}>Call {siteConfig.phoneDisplay}</a>
       </div>
     </div>

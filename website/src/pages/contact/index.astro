@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import QuoteForm from "../../components/QuoteForm.astro";
 import { siteConfig } from "../../../site.config";
+import { withBase } from "../../lib/paths";
 import { breadcrumbSchema, localBusinessSchema } from "../../lib/schema";
 
 const title = `Get a Free Estimate | Contact ${siteConfig.businessName}`;
@@ -22,7 +23,7 @@ const jsonLd = [
     <div class="container" style="display:grid; gap: var(--space-7);">
       <div class="reveal">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a> / <span>Contact</span>
+          <a href={withBase("/")}>Home</a> / <span>Contact</span>
         </nav>
         <p class="eyebrow">Contact</p>
         <h1 class="display display--lg">Get a free estimate.</h1>

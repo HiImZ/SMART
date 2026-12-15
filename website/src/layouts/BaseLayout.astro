@@ -4,6 +4,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import MobileActionBar from "../components/MobileActionBar.astro";
 import "../styles/global.css";
+import { withBase } from "../lib/paths";
 
 type Props = {
   title: string;
@@ -29,6 +30,6 @@ const props = Astro.props;
     </main>
     <Footer />
     <MobileActionBar />
-    <script src="/scripts/main.js" defer></script>
+    <script src={withBase("/scripts/main.js")} defer></script>
   </body>
 </html>

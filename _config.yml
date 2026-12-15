@@ -1,0 +1,12 @@
+exclude:
+  - website
+  - docs
+  - node_modules
+  - package.json
+  - package-lock.json
+  - README.md
+  - AGENTS.md
+  - .github/workflows/flexbox.html
+  - .github/workflows/grid.html
+  - .github/workflows/position.html
+  - .github/workflows/youtube.html

@@ -1,5 +1,6 @@
 ---
 import { imagePaths, type SiteImage } from "../data/images";
+import { withBase } from "../lib/paths";
 
 type Props = {
   image: SiteImage;
@@ -27,8 +28,8 @@ function buildSrcset(ext: "avif" | "webp" | "jpg") {
   if (!responsiveWidths?.length) {
     return ext === "jpg" ? paths.jpeg : paths[ext === "avif" ? "avif" : "webp"];
   }
-  const parts = responsiveWidths.map((w) => `/images/${image.slug}-${w}.${ext} ${w}w`);
-  parts.push(`/images/${image.slug}.${ext === "jpg" ? "jpg" : ext} ${image.width}w`);
+  const parts = responsiveWidths.map((w) => `${withBase(`/images/${image.slug}-${w}.${ext}`)} ${w}w`);
+  parts.push(`${withBase(`/images/${image.slug}.${ext === "jpg" ? "jpg" : ext}`)} ${image.width}w`);
   return parts.join(", ");
 }
 ---

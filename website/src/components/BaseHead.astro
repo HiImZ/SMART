@@ -1,5 +1,6 @@
 ---
 import { siteConfig } from "../../site.config";
+import { withBase } from "../lib/paths";
 
 type Props = {
   title: string;
@@ -14,13 +15,17 @@ const {
   title,
   description,
   canonicalPath,
-  ogImage = "/images/og-share.jpg",
+  ogImage = withBase("/images/og-share.jpg"),
   jsonLd,
   preloadHero,
 } = Astro.props;
 
-const canonical = new URL(canonicalPath, siteConfig.siteUrl).toString();
-const og = new URL(ogImage, siteConfig.siteUrl).toString();
+const origin = siteConfig.siteUrl.replace(/\/$/, "");
+const path = canonicalPath.startsWith("/") ? canonicalPath : `/${canonicalPath}`;
+const canonical = `${origin}${path}`;
+const og = ogImage.startsWith("http")
+  ? ogImage
+  : `${origin}${ogImage.startsWith("/") ? ogImage : `/${ogImage}`}`;
 ---
 
 <meta charset="utf-8" />
@@ -44,8 +49,8 @@ const og = new URL(ogImage, siteConfig.siteUrl).toString();
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={og} />
 
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="/fonts/fonts.css" />
+<link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
+<link rel="stylesheet" href={withBase("/fonts/fonts.css")} />
 {
   preloadHero && (
     <>

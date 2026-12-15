@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import QuoteForm from "../../components/QuoteForm.astro";
 import { siteConfig } from "../../../site.config";
+import { withBase } from "../../lib/paths";
 import { cities } from "../../data/cities";
 import { homeServiceGrid } from "../../data/services";
 import { breadcrumbSchema, faqSchema, localBusinessSchema } from "../../lib/schema";
@@ -41,13 +42,13 @@ const jsonLd = [
   <section class="section page-hero-copy">
     <div class="container reveal">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a> / <a href="/service-areas/">Service Areas</a> / <span>{city.name}</span>
+        <a href={withBase("/")}>Home</a> / <a href={withBase("/service-areas/")}>Service Areas</a> / <span>{city.name}</span>
       </nav>
       <p class="eyebrow">{city.region}</p>
       <h1 class="display display--lg">Luxury stone fabrication in {city.name}</h1>
       <p class="lede">{city.intro}</p>
       <div class="btn-row">
-        <a class="btn btn--primary" href="/contact/">Get a Free Estimate in {city.name}</a>
+        <a class="btn btn--primary" href={withBase("/contact/")}>Get a Free Estimate in {city.name}</a>
         <a class="btn btn--outline" href={`tel:${siteConfig.phoneTel}`}>Call {siteConfig.phoneDisplay}</a>
       </div>
     </div>
@@ -67,7 +68,7 @@ const jsonLd = [
         <p class="eyebrow">Core services</p>
         <div class="city-list" style="grid-template-columns: 1fr;">
           {homeServiceGrid.map((service) => (
-            <a href={service.href}>
+            <a href={withBase(service.href)}>
               <strong>{service.shortTitle}</strong>
               <span>{service.summary}</span>
             </a>

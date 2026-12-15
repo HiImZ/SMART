@@ -1,3 +1,4 @@
+import { withBase } from "../lib/paths";
 export type SiteImage = {
   id: string;
   slug: string;
@@ -94,8 +95,8 @@ export type ImageKey = keyof typeof images;
 
 export function imagePaths(slug: string) {
   return {
-    avif: `/images/${slug}.avif`,
-    webp: `/images/${slug}.webp`,
-    jpeg: `/images/${slug}.jpg`,
+    avif: withBase(`/images/${slug}.avif`),
+    webp: withBase(`/images/${slug}.webp`),
+    jpeg: withBase(`/images/${slug}.jpg`),
   };
 }
