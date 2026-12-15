@@ -75,25 +75,23 @@ const heroPaths = imagePaths(images.heroHome.slug);
         <h2 class="display display--lg">Real projects. Real slab stone.</h2>
         <p class="lede">A few finished installs—bookmatched walls, waterfall islands, and fireplace surrounds crafted for Los Angeles homes.</p>
       </div>
-      <div class="editorial" style="grid-template-columns: none;">
-        <div class="services-grid reveal" style="background: transparent; border: 0; gap: 1rem;">
-          {featured.map((item) => (
-            <a class="service-link" href={item.href} style="background: transparent;">
-              <div class="service-link__media media-frame">
-                <Picture image={item.image} sizes="(max-width:700px) 100vw, 33vw" />
-              </div>
-              <div class="service-link__body" style="padding-left: 0;">
-                <h3 class="service-link__title">{item.label}</h3>
-                <p class="service-link__text">View the project gallery →</p>
-              </div>
-            </a>
-          ))}
-        </div>
+      <div class="featured-grid reveal">
+        {featured.map((item) => (
+          <a class="feature-card" href={item.href}>
+            <div class="feature-card__media media-frame">
+              <Picture image={item.image} sizes="(max-width:700px) 100vw, 33vw" />
+            </div>
+            <div class="feature-card__body">
+              <h3 class="feature-card__title">{item.label}</h3>
+              <p class="feature-card__text">View the project gallery</p>
+            </div>
+          </a>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="section" style="padding-top: 0;">
+  <section class="section section--flush-top">
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow">Services</p>
@@ -136,9 +134,9 @@ const heroPaths = imagePaths(images.heroHome.slug);
     </div>
   </section>
 
-  <section class="section" style="padding-top: 0;">
+  <section class="section section--flush-top">
     <div class="container editorial reveal">
-      <div class="media-frame" style="aspect-ratio: 4/5;">
+      <div class="media-frame media-frame--portrait">
         <Picture image={images.craftsman} sizes="(max-width:900px) 100vw, 50vw" />
       </div>
       <div>
@@ -147,7 +145,7 @@ const heroPaths = imagePaths(images.heroHome.slug);
         <p class="lede">
           From Woodland Hills to Beverly Hills, we fabricate and install for luxury homeowners, designers, architects, and builders.
         </p>
-        <div class="city-cloud" style="margin-top: 1.5rem;">
+        <div class="city-cloud city-cloud--spaced">
           {cities.slice(0, 10).map((city) => (
             <a href={`/service-areas/${city.slug}/`}>{city.name}</a>
           ))}
@@ -177,29 +175,27 @@ const heroPaths = imagePaths(images.heroHome.slug);
     </div>
   </section>
 
-  <section class="section" style="padding-top: 0;">
+  <section class="section section--flush-top">
     <div class="container">
       <div class="reviews-placeholder reveal">
         <p class="eyebrow">Reviews</p>
-        <h2 class="display display--md" style="font-size: clamp(1.8rem, 1.3rem + 1.5vw, 2.4rem);">
-          Reviews coming soon
-        </h2>
-        <p class="lede" style="margin-inline: auto;">
+        <h2 class="display display--md reviews-placeholder__title">Reviews coming soon</h2>
+        <p class="lede reviews-placeholder__lede">
           We’re gathering verified Google reviews for this site. Ask us for current references when you request your estimate.
         </p>
         {siteConfig.googleReviewsUrl ? (
-          <div class="btn-row" style="justify-content: center;">
+          <div class="btn-row reviews-placeholder__actions">
             <a class="btn btn--outline" href={siteConfig.googleReviewsUrl} rel="noopener noreferrer">See us on Google</a>
           </div>
         ) : (
-          <p style="margin-top: 1rem; color: var(--color-stone); font-size: var(--text-sm);">Google listing link placeholder — add in site.config</p>
+          <p class="reviews-placeholder__note">Google listing link placeholder — add in site.config</p>
         )}
       </div>
     </div>
   </section>
 
   <section class="cta-band" id="estimate">
-    <div class="container" style="display:grid; gap: var(--space-6);">
+    <div class="container cta-band__inner">
       <div class="reveal">
         <p class="eyebrow">Free estimate</p>
         <h2 class="display display--lg">Ready when you are.</h2>

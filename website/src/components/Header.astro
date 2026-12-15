@@ -68,8 +68,10 @@ function isCurrent(href: string) {
     </button>
   </div>
   <nav aria-label="Mobile">
-    {links.map((link) => (
-      <a href={link.href}>{link.label}</a>
+    {links.map((link, i) => (
+      <a href={link.href} style={`--nav-i: ${i}`}>
+        {link.label}
+      </a>
     ))}
   </nav>
   <div class="mobile-nav__cta">
