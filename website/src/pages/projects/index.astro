@@ -6,10 +6,13 @@ import { siteConfig } from "../../../site.config";
 import { images } from "../../data/images";
 import { projects, projectCategories } from "../../data/projects";
 import { breadcrumbSchema, localBusinessSchema } from "../../lib/schema";
+import "../../styles/gallery-upgrade.css";
 
 const title = `Stone Project Gallery | ${siteConfig.businessName}`;
 const description =
   "Browse custom marble and quartzite kitchens, bathrooms, fireplaces, feature walls, and bars fabricated by El Mencho Stoneworks LA.";
+
+const featuredProjects = projects.filter((p) => p.featured).slice(0, 3);
 
 const jsonLd = [
   localBusinessSchema(),
@@ -35,39 +38,93 @@ const jsonLd = [
     short
   />
 
-  <section class="section">
+  {
+    featuredProjects.length > 0 && (
+      <section class="gallery-featured section section--tight" aria-label="Featured projects">
+        <div class="container">
+          <div class="gallery-featured__head">
+            <p class="eyebrow">Featured</p>
+            <h2 class="gallery-featured__title">Selected fabrications</h2>
+          </div>
+          <div class="gallery-featured__strip">
+            {featuredProjects.map((project, i) => {
+              const image = images[project.image];
+              return (
+                <button
+                  class="gallery-featured__item"
+                  type="button"
+                  data-gallery-v2-featured={project.id}
+                  data-category={project.category}
+                  data-caption={`${project.title} — ${project.caption}`}
+                  aria-label={`Open ${project.title}`}
+                >
+                  <div class="gallery-featured__media media-frame">
+                    <Picture
+                      image={image}
+                      sizes="(max-width:700px) 85vw, 32vw"
+                      loading={i === 0 ? "eager" : "lazy"}
+                    />
+                  </div>
+                  <div class="gallery-featured__meta">
+                    <span class="gallery-featured__cat">{project.category.replace("-", " ")}</span>
+                    <strong>{project.title}</strong>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section gallery-section">
     <div class="container">
-      <div class="gallery-filters" role="toolbar" aria-label="Filter projects">
-        {projectCategories.map((cat, i) => (
-          <button
-            class="chip"
-            type="button"
-            data-filter={cat.id}
-            aria-pressed={i === 0 ? "true" : "false"}
-          >
-            {cat.label}
-          </button>
-        ))}
+      <div class="gallery-toolbar" data-gallery-toolbar>
+        <div class="gallery-filters" role="toolbar" aria-label="Filter projects">
+          {projectCategories.map((cat, i) => (
+            <button
+              class="gallery-chip"
+              type="button"
+              data-filter-v2={cat.id}
+              aria-pressed={i === 0 ? "true" : "false"}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <div class="gallery" data-gallery>
-        {projects.map((project) => {
+      <p class="gallery-empty" data-gallery-empty hidden>
+        No projects in this category yet. Try another filter.
+      </p>
+
+      <div class="gallery-v2" data-gallery-v2>
+        {projects.map((project, i) => {
           const image = images[project.image];
+          const layout = project.layout ?? "standard";
           return (
             <button
-              class="gallery__item"
+              class={`gallery-v2__item gallery-v2__item--${layout}`}
               type="button"
-              data-gallery-item
+              data-gallery-v2-item
+              data-project-id={project.id}
               data-category={project.category}
               data-caption={`${project.title} — ${project.caption}`}
+              data-layout={layout}
               aria-label={`Open ${project.title}`}
             >
-              <div class="media-frame">
-                <Picture image={image} sizes="(max-width:700px) 100vw, 33vw" />
+              <div class="gallery-v2__media media-frame">
+                <Picture
+                  image={image}
+                  sizes="(max-width:700px) 100vw, (max-width:1100px) 50vw, 40vw"
+                  loading={i < 2 ? "eager" : "lazy"}
+                />
               </div>
-              <div class="gallery__caption">
+              <div class="gallery-v2__caption">
+                <span class="gallery-v2__cat">{project.category.replace("-", " ")}</span>
                 <strong>{project.title}</strong>
-                <div>{project.caption}</div>
+                <span class="gallery-v2__lede">{project.caption}</span>
               </div>
             </button>
           );
@@ -77,19 +134,47 @@ const jsonLd = [
   </section>
 
   <div
-    class="lightbox"
-    data-lightbox
+    class="lightbox-v2"
+    data-lightbox-v2
     role="dialog"
     aria-modal="true"
     aria-hidden="true"
     aria-label="Project image"
   >
-    <div class="lightbox__inner">
-      <button class="lightbox__close" type="button" data-lightbox-close aria-label="Close">×</button>
-      <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="Previous">‹</button>
-      <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="Next">›</button>
-      <img data-lightbox-img alt="" width="1600" height="1200" />
-      <p class="lightbox__caption" data-lightbox-caption></p>
+    <div class="lightbox-v2__scrim" data-lightbox-v2-scrim></div>
+    <div class="lightbox-v2__stage">
+      <button
+        class="lightbox-v2__close"
+        type="button"
+        data-lightbox-v2-close
+        aria-label="Close"
+      >
+        <span aria-hidden="true">×</span>
+        <span class="lightbox-v2__close-label">Close</span>
+      </button>
+      <button
+        class="lightbox-v2__nav lightbox-v2__nav--prev"
+        type="button"
+        data-lightbox-v2-prev
+        aria-label="Previous image"
+      >
+        ‹
+      </button>
+      <button
+        class="lightbox-v2__nav lightbox-v2__nav--next"
+        type="button"
+        data-lightbox-v2-next
+        aria-label="Next image"
+      >
+        ›
+      </button>
+      <figure class="lightbox-v2__figure">
+        <img data-lightbox-v2-img alt="" width="1600" height="1200" decoding="async" />
+        <figcaption class="lightbox-v2__meta">
+          <p class="lightbox-v2__caption" data-lightbox-v2-caption></p>
+          <p class="lightbox-v2__counter" data-lightbox-v2-counter aria-live="polite"></p>
+        </figcaption>
+      </figure>
     </div>
   </div>
 
@@ -103,4 +188,6 @@ const jsonLd = [
       </div>
     </div>
   </section>
+
+  <script src="/scripts/gallery-upgrade.js" defer></script>
 </BaseLayout>

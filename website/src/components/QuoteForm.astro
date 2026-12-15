@@ -2,6 +2,7 @@
 import { siteConfig } from "../../site.config";
 import { cityNames } from "../data/cities";
 import { services } from "../data/services";
+import "../styles/form-upgrade.css";
 
 type Props = {
   variant?: "light" | "dark";
@@ -11,12 +12,19 @@ type Props = {
 
 const { variant = "light", prefillService = "", id = "quote-form" } = Astro.props;
 const serviceOptions = services.map((s) => s.shortTitle);
+const isDark = variant === "dark";
+const steps = [
+  { key: "contact", label: "Contact" },
+  { key: "project", label: "Project" },
+  { key: "details", label: "Details" },
+];
 ---
 
 <form
-  class="form"
+  class={`form form--upgrade${isDark ? " form--dark" : ""}`}
   id={id}
   data-quote-form
+  data-form-upgrade
   data-demo-mode={siteConfig.formDemoMode ? "true" : "false"}
   data-endpoint={siteConfig.formEndpoint}
   novalidate
@@ -24,83 +32,199 @@ const serviceOptions = services.map((s) => s.shortTitle);
   <div class="form-success" data-form-success tabindex="-1">
     <p class="eyebrow">Request received</p>
     <h3 class="display display--md" style="font-size: 2rem;">Thank you — we’ll be in touch.</h3>
-    <p class="lede" style={variant === "dark" ? "color: rgba(255,255,255,0.8)" : undefined}>
-      {siteConfig.formDemoMode
-        ? "Demo mode: your message wasn’t sent to a live inbox yet. When the form endpoint is connected in site.config, submissions will go straight to the shop."
-        : "Someone from the team — often Bossman Eddie — will follow up shortly."}
+    <p class="lede" style={isDark ? "color: rgba(255,255,255,0.8)" : undefined}>
+      {
+        siteConfig.formDemoMode
+          ? "Demo mode: your message wasn’t sent to a live inbox yet. When the form endpoint is connected in site.config, submissions will go straight to the shop."
+          : "Someone from the team — often Bossman Eddie — will follow up shortly."
+      }
     </p>
   </div>
 
   <div class="form__fields">
-    <div class="form__grid">
-      <div class="field">
-        <label for={`${id}-name`}>Name</label>
-        <input id={`${id}-name`} name="name" type="text" autocomplete="name" required />
-        <span class="error">Please enter your name.</span>
-      </div>
-      <div class="field">
-        <label for={`${id}-phone`}>Phone</label>
-        <input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" inputmode="tel" required />
-        <span class="error">Please enter a phone number.</span>
-      </div>
-      <div class="field">
-        <label for={`${id}-email`}>Email</label>
-        <input id={`${id}-email`} name="email" type="email" autocomplete="email" required />
-        <span class="error">Please enter a valid email.</span>
-      </div>
-      <div class="field">
-        <label for={`${id}-city`}>City</label>
-        <select id={`${id}-city`} name="city" required>
-          <option value="">Select a city</option>
-          {cityNames.map((city) => <option value={city}>{city}</option>)}
-          <option value="Other">Other</option>
-        </select>
-        <span class="error">Please select a city.</span>
-      </div>
-      <div class="field">
-        <label for={`${id}-service`}>Service</label>
-        <select id={`${id}-service`} name="service" required value={prefillService || undefined}>
-          <option value="">Select a service</option>
-          {serviceOptions.map((s) => (
-            <option value={s}>{s}</option>
-          ))}
-          <option value="Not sure yet">Not sure yet</option>
-        </select>
-        <span class="error">Please select a service.</span>
-      </div>
-      <div class="field">
-        <label for={`${id}-contact`}>Preferred contact</label>
-        <select id={`${id}-contact`} name="preferredContact" required>
-          <option value="Phone">Phone</option>
-          <option value="Text">Text</option>
-          <option value="Email">Email</option>
-        </select>
-      </div>
-      <div class="field field--full">
-        <label for={`${id}-details`}>Project details</label>
-        <textarea
-          id={`${id}-details`}
-          name="details"
-          required
-          placeholder="Kitchen island, primary bath wall, fireplace — share what you’re planning."
-        ></textarea>
-        <span class="error">Please share a short project description.</span>
-      </div>
-      <div class="field field--full">
-        <label for={`${id}-photo`}>Optional photo</label>
-        <input id={`${id}-photo`} name="photo" type="file" accept="image/*" />
-      </div>
+    <div class="form-progress" aria-label="Estimate request progress">
+      <ol class="form-progress__track">
+        {
+          steps.map((step, index) => (
+            <li
+              class={`form-progress__step${index === 0 ? " is-active" : ""}`}
+              data-progress-step
+              aria-current={index === 0 ? "step" : "false"}
+            >
+              <span class="form-progress__index" aria-hidden="true">{index + 1}</span>
+              <span class="form-progress__label">{step.label}</span>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="form-progress__status" data-progress-status aria-live="polite">
+        Step 1 of 3: Contact
+      </p>
     </div>
-    <div class="btn-row">
-      <button class={`btn ${variant === "dark" ? "btn--bronze" : "btn--primary"}`} type="submit">
-        Request Free Estimate
-      </button>
-      <a class={`btn ${variant === "dark" ? "btn--ghost" : "btn--outline"}`} href={`tel:${siteConfig.phoneTel}`}>
-        Call {siteConfig.phoneDisplay}
-      </a>
+
+    <!-- Step 1: Contact -->
+    <section
+      class="form-panel is-active"
+      data-form-panel
+      data-step="1"
+      aria-labelledby={`${id}-step-1-title`}
+    >
+      <h3 class="form-panel__title" id={`${id}-step-1-title`}>How can we reach you?</h3>
+      <p class="form-panel__hint">We’ll follow up personally — usually the same day.</p>
+      <div class="form__grid">
+        <div class="field">
+          <label for={`${id}-name`}>Name</label>
+          <input id={`${id}-name`} name="name" type="text" autocomplete="name" required />
+          <span class="error" role="alert">Please enter your name.</span>
+        </div>
+        <div class="field">
+          <label for={`${id}-phone`}>Phone</label>
+          <input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" inputmode="tel" required />
+          <span class="error" role="alert">Please enter a phone number.</span>
+        </div>
+        <div class="field">
+          <label for={`${id}-email`}>Email</label>
+          <input id={`${id}-email`} name="email" type="email" autocomplete="email" required />
+          <span class="error" role="alert">Please enter a valid email.</span>
+        </div>
+        <div class="field">
+          <label for={`${id}-contact`}>Preferred contact</label>
+          <select id={`${id}-contact`} name="preferredContact" required>
+            <option value="Phone">Phone</option>
+            <option value="Text">Text</option>
+            <option value="Email">Email</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: Project -->
+    <section
+      class="form-panel"
+      data-form-panel
+      data-step="2"
+      hidden
+      aria-hidden="true"
+      aria-labelledby={`${id}-step-2-title`}
+    >
+      <h3 class="form-panel__title" id={`${id}-step-2-title`}>What’s the project?</h3>
+      <p class="form-panel__hint">A little context helps us prepare the right estimate.</p>
+      <div class="form__grid">
+        <div class="field">
+          <label for={`${id}-city`}>City</label>
+          <select id={`${id}-city`} name="city" required>
+            <option value="">Select a city</option>
+            {cityNames.map((city) => <option value={city}>{city}</option>)}
+            <option value="Other">Other</option>
+          </select>
+          <span class="error" role="alert">Please select a city.</span>
+        </div>
+        <div class="field">
+          <label for={`${id}-service`}>Service</label>
+          <select id={`${id}-service`} name="service" required>
+            <option value="">Select a service</option>
+            {
+              serviceOptions.map((s) => (
+                <option value={s} selected={prefillService === s || undefined}>
+                  {s}
+                </option>
+              ))
+            }
+            <option value="Not sure yet">Not sure yet</option>
+          </select>
+          <span class="error" role="alert">Please select a service.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Details + photo -->
+    <section
+      class="form-panel"
+      data-form-panel
+      data-step="3"
+      hidden
+      aria-hidden="true"
+      aria-labelledby={`${id}-step-3-title`}
+    >
+      <h3 class="form-panel__title" id={`${id}-step-3-title`}>Share a few details</h3>
+      <p class="form-panel__hint">Photos of the space or slabs you love make estimates faster and more accurate.</p>
+      <div class="form__grid">
+        <div class="field field--full">
+          <label for={`${id}-details`}>Project details</label>
+          <textarea
+            id={`${id}-details`}
+            name="details"
+            required
+            placeholder="Kitchen island, primary bath wall, fireplace — share what you’re planning."
+          ></textarea>
+          <span class="error" role="alert">Please share a short project description.</span>
+        </div>
+        <div class="field field--full">
+          <label for={`${id}-photo`} id={`${id}-photo-label`}>Optional photo</label>
+          <div class="photo-drop" data-photo-drop>
+            <div
+              class="photo-drop__zone"
+              data-photo-zone
+              role="button"
+              tabindex="0"
+              aria-labelledby={`${id}-photo-label`}
+              aria-describedby={`${id}-photo-help`}
+            >
+              <span class="photo-drop__title">Tap to add a photo</span>
+              <p class="photo-drop__subtitle" id={`${id}-photo-help`}>
+                Or drag an image here. Photos help us size the job before we call.
+              </p>
+            </div>
+            <input
+              class="photo-drop__input"
+              id={`${id}-photo`}
+              name="photo"
+              type="file"
+              accept="image/*"
+              data-photo-input
+            />
+            <div class="photo-drop__preview" data-photo-preview>
+              <img class="photo-drop__thumb" data-photo-thumb alt="" hidden />
+              <div class="photo-drop__meta">
+                <span class="photo-drop__name" data-photo-name></span>
+                <span class="photo-drop__size" data-photo-size></span>
+              </div>
+              <button type="button" class="photo-drop__clear" data-photo-clear>Remove</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="form-nav">
+      <div class="form-nav__row">
+        <button
+          type="button"
+          class={`btn ${isDark ? "btn--ghost" : "btn--outline"}`}
+          data-form-back
+          hidden
+          aria-hidden="true"
+        >
+          Back
+        </button>
+        <button type="button" class={`btn ${isDark ? "btn--bronze" : "btn--primary"}`} data-form-next>
+          Continue
+        </button>
+        <button
+          type="submit"
+          class={`btn ${isDark ? "btn--bronze" : "btn--primary"}`}
+          data-form-submit
+          hidden
+        >
+          Request Free Estimate
+        </button>
+        <a class={`btn ${isDark ? "btn--ghost" : "btn--outline"}`} href={`tel:${siteConfig.phoneTel}`}>
+          Call {siteConfig.phoneDisplay}
+        </a>
+      </div>
+      <p class="form-nav__note">Prefer to talk? Text or call Bossman Eddie directly.</p>
     </div>
-    <p style="margin: 0.75rem 0 0; font-size: var(--text-sm); opacity: 0.8;">
-      Prefer to talk? Text or call Bossman Eddie directly.
-    </p>
   </div>
 </form>
+
+<script src="/scripts/form-upgrade.js" defer></script>

@@ -7,12 +7,18 @@ export type ProjectCategory =
   | "feature-walls"
   | "bars";
 
+export type ProjectLayout = "wide" | "standard" | "portrait";
+
 export type Project = {
   id: string;
   title: string;
   category: ProjectCategory;
   image: ImageKey;
   caption: string;
+  /** Editorial grid span hint */
+  layout?: ProjectLayout;
+  /** Show in the featured strip above the gallery */
+  featured?: boolean;
 };
 
 export const projectCategories: { id: "all" | ProjectCategory; label: string }[] = [
@@ -31,6 +37,8 @@ export const projects: Project[] = [
     category: "feature-walls",
     image: "heroHome",
     caption: "Floor-to-ceiling bookmatched slabs behind a freestanding tub.",
+    layout: "portrait",
+    featured: true,
   },
   {
     id: "waterfall-island",
@@ -38,6 +46,8 @@ export const projects: Project[] = [
     category: "kitchens",
     image: "island",
     caption: "Grey marble island with matching slab backsplash.",
+    layout: "wide",
+    featured: true,
   },
   {
     id: "slab-backsplash",
@@ -45,6 +55,7 @@ export const projects: Project[] = [
     category: "kitchens",
     image: "backsplash",
     caption: "Continuous marble wall behind a professional range hood.",
+    layout: "portrait",
   },
   {
     id: "fireplace-surround",
@@ -52,6 +63,8 @@ export const projects: Project[] = [
     category: "fireplaces",
     image: "fireplace",
     caption: "Bookmatched grey marble with mitered returns.",
+    layout: "wide",
+    featured: true,
   },
   {
     id: "floating-vanity",
@@ -59,6 +72,7 @@ export const projects: Project[] = [
     category: "bathrooms",
     image: "vanity",
     caption: "Vessel sink on a custom stone vanity top.",
+    layout: "standard",
   },
   {
     id: "fluted-reception",
@@ -66,6 +80,7 @@ export const projects: Project[] = [
     category: "bars",
     image: "heroServices",
     caption: "Angled bar with fluted stone front.",
+    layout: "standard",
   },
   {
     id: "fluted-bar-front",
@@ -73,6 +88,7 @@ export const projects: Project[] = [
     category: "bars",
     image: "barStraight",
     caption: "Straight-on view of fluted fabrication details.",
+    layout: "wide",
   },
   {
     id: "onyx-wet-bar",
@@ -80,5 +96,6 @@ export const projects: Project[] = [
     category: "bars",
     image: "wetBar",
     caption: "Onyx-look slab with hammered sink.",
+    layout: "portrait",
   },
 ];
