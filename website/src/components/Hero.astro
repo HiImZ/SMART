@@ -1,6 +1,7 @@
 ---
 import Picture from "./Picture.astro";
 import type { SiteImage } from "../data/images";
+import { withBase } from "../lib/paths";
 
 type Props = {
   image: SiteImage;
@@ -46,12 +47,12 @@ const {
     {(primaryCta || secondaryCta) && (
       <div class="btn-row">
         {primaryCta && (
-          <a class="btn btn--bronze" href={primaryCta.href}>
+          <a class="btn btn--bronze" href={withBase(primaryCta.href)}>
             {primaryCta.label}
           </a>
         )}
         {secondaryCta && (
-          <a class="btn btn--ghost" href={secondaryCta.href}>
+          <a class="btn btn--ghost" href={withBase(secondaryCta.href)}>
             {secondaryCta.label}
           </a>
         )}

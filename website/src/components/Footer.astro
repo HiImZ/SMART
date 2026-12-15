@@ -1,12 +1,13 @@
 ---
 import { siteConfig } from "../../site.config";
+import { withBase } from "../lib/paths";
 import { cities } from "../data/cities";
 ---
 
 <footer class="site-footer">
   <div class="container footer-grid">
     <div>
-      <a class="wordmark" href="/">
+      <a class="wordmark" href={withBase("/")}>
         <span class="wordmark__primary">El Mencho</span>
         <span class="wordmark__secondary">Stoneworks LA</span>
       </a>
@@ -20,11 +21,11 @@ import { cities } from "../data/cities";
     <div>
       <h2>Explore</h2>
       <ul>
-        <li><a href="/services/">Services</a></li>
-        <li><a href="/projects/">Projects</a></li>
-        <li><a href="/about/">Meet Bossman Eddie</a></li>
-        <li><a href="/faq/">FAQ</a></li>
-        <li><a href="/contact/">Get a Free Estimate</a></li>
+        <li><a href={withBase("/services/")}>Services</a></li>
+        <li><a href={withBase("/projects/")}>Projects</a></li>
+        <li><a href={withBase("/about/")}>Meet Bossman Eddie</a></li>
+        <li><a href={withBase("/faq/")}>FAQ</a></li>
+        <li><a href={withBase("/contact/")}>Get a Free Estimate</a></li>
       </ul>
     </div>
     <div>
@@ -32,10 +33,10 @@ import { cities } from "../data/cities";
       <ul>
         {cities.slice(0, 7).map((city) => (
           <li>
-            <a href={`/service-areas/${city.slug}/`}>{city.name}</a>
+            <a href={withBase(`/service-areas/${city.slug}/`)}>{city.name}</a>
           </li>
         ))}
-        <li><a href="/service-areas/">View all areas</a></li>
+        <li><a href={withBase("/service-areas/")}>View all areas</a></li>
       </ul>
     </div>
     <div>

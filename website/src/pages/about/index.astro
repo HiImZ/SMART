@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Hero from "../../components/Hero.astro";
 import Picture from "../../components/Picture.astro";
 import { siteConfig } from "../../../site.config";
+import { withBase } from "../../lib/paths";
 import { images } from "../../data/images";
 import { breadcrumbSchema, localBusinessSchema } from "../../lib/schema";
 
@@ -50,7 +51,7 @@ const jsonLd = [
           </p>
         </div>
         <div class="btn-row">
-          <a class="btn btn--primary" href="/contact/">Talk to Bossman Eddie directly</a>
+          <a class="btn btn--primary" href={withBase("/contact/")}>Talk to Bossman Eddie directly</a>
         </div>
       </div>
       <div class="media-frame" style="aspect-ratio: 4/5;">
@@ -106,8 +107,8 @@ const jsonLd = [
       <p class="eyebrow">Start a project</p>
       <h2 class="display display--lg">Bring us the room. We’ll bring the stone.</h2>
       <div class="btn-row">
-        <a class="btn btn--bronze" href="/contact/">Get a Free Estimate</a>
-        <a class="btn btn--ghost" href="/projects/">View Our Work</a>
+        <a class="btn btn--bronze" href={withBase("/contact/")}>Get a Free Estimate</a>
+        <a class="btn btn--ghost" href={withBase("/projects/")}>View Our Work</a>
       </div>
     </div>
   </section>

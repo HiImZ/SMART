@@ -4,6 +4,7 @@ import Hero from "../components/Hero.astro";
 import Picture from "../components/Picture.astro";
 import QuoteForm from "../components/QuoteForm.astro";
 import { siteConfig } from "../../site.config";
+import { withBase } from "../lib/paths";
 import { images, imagePaths } from "../data/images";
 import { homeServiceGrid } from "../data/services";
 import { homeFaqs } from "../data/faq";
@@ -15,9 +16,9 @@ const description =
   "Luxury stone, installed by craftsmen. Marble, quartzite, and custom slab fabrication for kitchens, baths, fireplaces, and feature walls across the Valley, Los Angeles, and Beverly Hills.";
 
 const featured = [
-  { image: images.heroHome, href: "/projects/", label: "Feature walls" },
-  { image: images.island, href: "/projects/", label: "Kitchen islands" },
-  { image: images.fireplace, href: "/projects/", label: "Fireplaces" },
+  { image: images.heroHome, href: withBase("/projects/"), label: "Feature walls" },
+  { image: images.island, href: withBase("/projects/"), label: "Kitchen islands" },
+  { image: images.fireplace, href: withBase("/projects/"), label: "Fireplaces" },
 ];
 
 const process = [
@@ -45,8 +46,8 @@ const heroPaths = imagePaths(images.heroHome.slug);
     title="Luxury Stone, Installed by Craftsmen."
     lede="Marble, quartzite, and custom slab stone for homes across the Valley, Los Angeles, and Beverly Hills."
     preload
-    primaryCta={{ href: "/contact/", label: "Get a Free Estimate" }}
-    secondaryCta={{ href: "/projects/", label: "View Our Work" }}
+    primaryCta={{ href: withBase("/contact/"), label: "Get a Free Estimate" }}
+    secondaryCta={{ href: withBase("/projects/"), label: "View Our Work" }}
   />
 
   <div class="trust-strip" role="list">
@@ -78,7 +79,7 @@ const heroPaths = imagePaths(images.heroHome.slug);
       <div class="editorial" style="grid-template-columns: none;">
         <div class="services-grid reveal" style="background: transparent; border: 0; gap: 1rem;">
           {featured.map((item) => (
-            <a class="service-link" href={item.href} style="background: transparent;">
+            <a class="service-link" href={withBase(item.href)} style="background: transparent;">
               <div class="service-link__media media-frame">
                 <Picture image={item.image} sizes="(max-width:700px) 100vw, 33vw" />
               </div>
@@ -102,7 +103,7 @@ const heroPaths = imagePaths(images.heroHome.slug);
       </div>
       <div class="services-grid reveal">
         {homeServiceGrid.map((service) => (
-          <a class="service-link" href={service.href}>
+          <a class="service-link" href={withBase(service.href)}>
             <div class="service-link__media media-frame">
               <Picture image={images[service.image]} sizes="(max-width:700px) 100vw, 33vw" />
             </div>
@@ -114,7 +115,7 @@ const heroPaths = imagePaths(images.heroHome.slug);
         ))}
       </div>
       <div class="btn-row">
-        <a class="btn btn--outline" href="/services/">Explore all services</a>
+        <a class="btn btn--outline" href={withBase("/services/")}>Explore all services</a>
       </div>
     </div>
   </section>
@@ -149,9 +150,9 @@ const heroPaths = imagePaths(images.heroHome.slug);
         </p>
         <div class="city-cloud" style="margin-top: 1.5rem;">
           {cities.slice(0, 10).map((city) => (
-            <a href={`/service-areas/${city.slug}/`}>{city.name}</a>
+            <a href={withBase(`/service-areas/${city.slug}/`)}>{city.name}</a>
           ))}
-          <a href="/service-areas/">All service areas</a>
+          <a href={withBase("/service-areas/")}>All service areas</a>
         </div>
       </div>
     </div>
@@ -172,7 +173,7 @@ const heroPaths = imagePaths(images.heroHome.slug);
         ))}
       </div>
       <div class="btn-row">
-        <a class="btn btn--outline" href="/faq/">Read the full FAQ</a>
+        <a class="btn btn--outline" href={withBase("/faq/")}>Read the full FAQ</a>
       </div>
     </div>
   </section>

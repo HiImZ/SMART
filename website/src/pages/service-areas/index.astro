@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Hero from "../../components/Hero.astro";
 import { siteConfig } from "../../../site.config";
+import { withBase } from "../../lib/paths";
 import { images } from "../../data/images";
 import { cities } from "../../data/cities";
 import { breadcrumbSchema, localBusinessSchema } from "../../lib/schema";
@@ -39,7 +40,7 @@ const jsonLd = [
       </div>
       <div class="city-list">
         {cities.map((city) => (
-          <a href={`/service-areas/${city.slug}/`}>
+          <a href={withBase(`/service-areas/${city.slug}/`)}>
             <strong>{city.name}</strong>
             <span>{city.region}</span>
           </a>
@@ -54,7 +55,7 @@ const jsonLd = [
       <h2 class="display display--lg">Don’t see your city?</h2>
       <p class="lede">Reach out anyway—many Los Angeles projects fall just outside this list.</p>
       <div class="btn-row">
-        <a class="btn btn--bronze" href="/contact/">Request an estimate</a>
+        <a class="btn btn--bronze" href={withBase("/contact/")}>Request an estimate</a>
       </div>
     </div>
   </section>

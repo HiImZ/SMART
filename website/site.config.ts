@@ -36,7 +36,7 @@ export const siteConfig = {
   formDemoMode: true,
 
   // Site
-  siteUrl: "https://el-mencho-stoneworks.example",
+  siteUrl: "https://hiimz.github.io/SMART",
   locale: "en_US",
   serviceRegionLabel: "the San Fernando Valley, Los Angeles, and Beverly Hills",
 } as const;

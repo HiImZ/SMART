@@ -1,19 +1,24 @@
 ---
 import { siteConfig } from "../../site.config";
+import { withBase } from "../lib/paths";
 
 const path = Astro.url.pathname;
 
 const links = [
-  { href: "/services/", label: "Services" },
-  { href: "/projects/", label: "Projects" },
-  { href: "/about/", label: "About" },
-  { href: "/service-areas/", label: "Service Areas" },
-  { href: "/faq/", label: "FAQ" },
-  { href: "/contact/", label: "Contact" },
+  { href: withBase("/services/"), label: "Services" },
+  { href: withBase("/projects/"), label: "Projects" },
+  { href: withBase("/about/"), label: "About" },
+  { href: withBase("/service-areas/"), label: "Service Areas" },
+  { href: withBase("/faq/"), label: "FAQ" },
+  { href: withBase("/contact/"), label: "Contact" },
 ];
 
 function isCurrent(href: string) {
-  if (href === "/") return path === "/";
+  const base = import.meta.env.BASE_URL || "/";
+  const home = withBase("/");
+  if (href === home || href === base) {
+    return path === home || path === base || path === "/";
+  }
   return path.startsWith(href);
 }
 ---
@@ -21,7 +26,7 @@ function isCurrent(href: string) {
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header" data-header>
   <div class="container site-header__inner">
-    <a class="wordmark" href="/" aria-label={`${siteConfig.businessName} home`}>
+    <a class="wordmark" href={withBase("/")} aria-label={`${siteConfig.businessName} home`}>
       <span class="wordmark__primary">
         <span class="wordmark__full">El Mencho</span>
         <span class="wordmark__short">{siteConfig.shortName}</span>
@@ -38,7 +43,7 @@ function isCurrent(href: string) {
     </nav>
 
     <div class="header-actions">
-      <a class="btn btn--primary header-cta" href="/contact/">Free Estimate</a>
+      <a class="btn btn--primary header-cta" href={withBase("/contact/")}>Free Estimate</a>
       <button
         class="menu-toggle"
         type="button"
@@ -57,7 +62,7 @@ function isCurrent(href: string) {
 
 <div class="mobile-nav" id="mobile-nav" data-mobile-nav>
   <div class="mobile-nav__top">
-    <a class="wordmark" href="/">
+    <a class="wordmark" href={withBase("/")}>
       <span class="wordmark__primary">{siteConfig.shortName}</span>
       <span class="wordmark__secondary">Stoneworks LA</span>
     </a>
@@ -73,7 +78,7 @@ function isCurrent(href: string) {
     ))}
   </nav>
   <div class="mobile-nav__cta">
-    <a class="btn btn--primary" href="/contact/">Free Estimate</a>
+    <a class="btn btn--primary" href={withBase("/contact/")}>Free Estimate</a>
     <a class="btn btn--outline" href={`tel:${siteConfig.phoneTel}`}>Call {siteConfig.phoneDisplay}</a>
   </div>
 </div>

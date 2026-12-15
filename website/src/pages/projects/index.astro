@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Hero from "../../components/Hero.astro";
 import Picture from "../../components/Picture.astro";
 import { siteConfig } from "../../../site.config";
+import { withBase } from "../../lib/paths";
 import { images } from "../../data/images";
 import { projects, projectCategories } from "../../data/projects";
 import { breadcrumbSchema, localBusinessSchema } from "../../lib/schema";
@@ -99,7 +100,7 @@ const jsonLd = [
       <h2 class="display display--lg">Have a space in mind?</h2>
       <p class="lede">Send photos and we’ll help you see what’s possible in stone.</p>
       <div class="btn-row">
-        <a class="btn btn--bronze" href="/contact/">Get a Free Estimate</a>
+        <a class="btn btn--bronze" href={withBase("/contact/")}>Get a Free Estimate</a>
       </div>
     </div>
   </section>

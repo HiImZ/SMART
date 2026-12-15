@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Hero from "../../components/Hero.astro";
 import Picture from "../../components/Picture.astro";
 import { siteConfig } from "../../../site.config";
+import { withBase } from "../../lib/paths";
 import { images } from "../../data/images";
 import { services } from "../../data/services";
 import { breadcrumbSchema, localBusinessSchema, serviceSchema } from "../../lib/schema";
@@ -28,7 +29,7 @@ const jsonLd = [
     title="Luxury slab stone for every room that matters."
     lede="Precision fabrication and careful installation—from kitchen islands to bookmatched feature walls."
     short
-    primaryCta={{ href: "/contact/", label: "Get a Free Estimate" }}
+    primaryCta={{ href: withBase("/contact/"), label: "Get a Free Estimate" }}
   />
 
   {services.map((service, index) => {
@@ -46,10 +47,10 @@ const jsonLd = [
             <h2 class="display display--md">{service.title}</h2>
             <p class="lede">{service.description}</p>
             <div class="btn-row">
-              <a class="btn btn--primary" href={`/contact/?service=${encodeURIComponent(quoteService)}`}>
+              <a class="btn btn--primary" href={withBase(`/contact/?service=${encodeURIComponent(quoteService)}`)}>
                 Get a quote for this
               </a>
-              <a class="btn btn--outline" href="/projects/">See related work</a>
+              <a class="btn btn--outline" href={withBase("/projects/")}>See related work</a>
             </div>
           </div>
         </div>
@@ -63,8 +64,8 @@ const jsonLd = [
       <h2 class="display display--lg">Not sure which stone fits?</h2>
       <p class="lede">We’ll walk you through marble, quartzite, granite, and quartz—honestly, with your kitchen in mind.</p>
       <div class="btn-row">
-        <a class="btn btn--bronze" href="/contact/">Talk to Bossman Eddie</a>
-        <a class="btn btn--ghost" href="/faq/">Read the FAQ</a>
+        <a class="btn btn--bronze" href={withBase("/contact/")}>Talk to Bossman Eddie</a>
+        <a class="btn btn--ghost" href={withBase("/faq/")}>Read the FAQ</a>
       </div>
     </div>
   </section>
