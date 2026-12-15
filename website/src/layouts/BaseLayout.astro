@@ -12,23 +12,24 @@ type Props = {
   ogImage?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   preloadHero?: { avif: string; webp: string; jpeg: string };
+  hideMobileBar?: boolean;
 };
 
-const props = Astro.props;
+const { hideMobileBar = false, ...headProps } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <BaseHead {...props} />
+    <BaseHead {...headProps} />
   </head>
-  <body>
+  <body class:list={[hideMobileBar && "has-no-mobile-bar"]}>
     <Header />
     <main id="main">
       <slot />
     </main>
     <Footer />
-    <MobileActionBar />
+    {!hideMobileBar && <MobileActionBar />}
     <script src="/scripts/main.js" defer></script>
   </body>
 </html>

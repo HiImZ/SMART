@@ -1,10 +1,12 @@
 /**
- * El Mencho Stoneworks LA — single place to fill real business details.
+ * Valley's Best Marble — single place to fill real business details.
  * Update these placeholders once; they flow through the site, schema, and CTAs.
  */
 export const siteConfig = {
-  businessName: "El Mencho Stoneworks LA",
-  shortName: "Mencho Stone",
+  businessName: "Valley's Best Marble",
+  shortName: "Valley's Best",
+  legalName: "Valley's Best Marble",
+  domain: "valleysbestmarble.com",
   tagline: "Luxury stone, installed by craftsmen.",
   owner: "Bossman Eddie",
   founderName: "Bossman Eddie",
@@ -13,7 +15,7 @@ export const siteConfig = {
   phoneDisplay: "(818) XXX-XXXX",
   phoneTel: "+1818XXXXXXX",
   phoneSms: "+1818XXXXXXX",
-  email: "hello@elmenchostoneworks.example",
+  email: "hello@valleysbestmarble.com",
 
   // Address / license placeholders
   streetAddress: "[Street Address]",
@@ -36,7 +38,7 @@ export const siteConfig = {
   formDemoMode: true,
 
   // Site
-  siteUrl: "https://el-mencho-stoneworks.example",
+  siteUrl: "https://valleys-best-marble.apps.grok.bot",
   locale: "en_US",
   serviceRegionLabel: "the San Fernando Valley, Los Angeles, and Beverly Hills",
 } as const;

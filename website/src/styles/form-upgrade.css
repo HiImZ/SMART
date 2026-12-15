@@ -309,6 +309,102 @@
   border-color: rgba(143, 112, 67, 0.55);
 }
 
+/* ---------- Choice chips ---------- */
+.field-label {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-bottom: 0.55rem;
+}
+
+.choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.choice-row--wrap {
+  gap: 0.45rem;
+}
+
+.choice-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.65rem;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius);
+  background: var(--color-bg-elevated);
+  color: var(--color-ink-soft);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease),
+    color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.choice-chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.choice-chip:hover,
+.choice-chip--btn:hover {
+  border-color: rgba(143, 112, 67, 0.55);
+  color: var(--color-ink);
+}
+
+.choice-chip:has(input:checked),
+.choice-chip--btn.is-selected,
+.choice-chip--btn[aria-pressed="true"] {
+  border-color: var(--color-bronze);
+  background: rgba(143, 112, 67, 0.12);
+  color: var(--color-bronze-dark);
+  box-shadow: 0 0 0 1px rgba(143, 112, 67, 0.2);
+}
+
+.choice-chip:focus-within,
+.choice-chip--btn:focus-visible {
+  outline: 2px solid var(--color-bronze);
+  outline-offset: 2px;
+}
+
+.field.is-invalid .choice-row {
+  box-shadow: 0 0 0 3px rgba(155, 44, 44, 0.12);
+  border-radius: var(--radius);
+}
+
+.form--lean .form-panel__hint {
+  max-width: 32rem;
+}
+
+.form--upgrade.form--dark .field-label,
+.form--upgrade.form--dark .choice-chip {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.form--upgrade.form--dark .choice-chip {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.form--upgrade.form--dark .choice-chip:has(input:checked),
+.form--upgrade.form--dark .choice-chip--btn.is-selected,
+.form--upgrade.form--dark .choice-chip--btn[aria-pressed="true"] {
+  background: rgba(143, 112, 67, 0.28);
+  border-color: var(--color-bronze);
+  color: #f3e6d0;
+}
+
 /* ---------- Photo dropzone ---------- */
 .photo-drop {
   position: relative;
@@ -465,18 +561,21 @@
   color: var(--color-stone);
 }
 
-/* On phones the bottom action bar already has Call / Estimate — keep form nav compact */
+/* Mobile: keep form actions clear of the sticky Call/Text/Estimate bar when present */
 @media (max-width: 899px) {
   .form--upgrade .form-nav {
     margin-bottom: 0.5rem;
+  }
+
+  body:not(.has-no-mobile-bar) .form--upgrade .form-nav {
     scroll-margin-bottom: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom, 0px) + 1rem);
   }
 
-  .form--upgrade .form-nav__row > a.btn {
+  body:not(.has-no-mobile-bar) .form--upgrade .form-nav__row > a.btn {
     display: none !important;
   }
 
-  .form--upgrade .form-nav__note {
+  body:not(.has-no-mobile-bar) .form--upgrade .form-nav__note {
     display: none;
   }
 
@@ -484,9 +583,12 @@
     min-width: 0;
   }
 
-  /* Keep CTA above the fixed mobile action bar when advancing steps */
-  .form--upgrade .form__fields {
+  body:not(.has-no-mobile-bar) .form--upgrade .form__fields {
     padding-bottom: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom, 0px) + 0.75rem);
+  }
+
+  .contact-page {
+    padding-bottom: calc(var(--space-8) + env(safe-area-inset-bottom, 0px));
   }
 }
 

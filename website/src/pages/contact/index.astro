@@ -17,7 +17,7 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout title={title} description={description} canonicalPath="/contact/" jsonLd={jsonLd}>
+<BaseLayout title={title} description={description} canonicalPath="/contact/" jsonLd={jsonLd} hideMobileBar>
   <section class="section page-hero-copy contact-page">
     <div class="container contact-page__hero">
       <div class="reveal contact-page__intro">
@@ -27,8 +27,7 @@ const jsonLd = [
         <p class="eyebrow">Contact</p>
         <h1 class="display display--lg">Get a free estimate.</h1>
         <p class="lede">
-          Tell us about your kitchen, bath, or feature wall—or skip the form and talk to Bossman Eddie
-          directly.
+          Two quick steps—or skip the form and talk to Bossman Eddie directly.
         </p>
         <div class="btn-row contact-page__ctas">
           <a class="btn btn--primary" href={`tel:${siteConfig.phoneTel}`}>Call {siteConfig.phoneDisplay}</a>

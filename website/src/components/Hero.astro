@@ -1,5 +1,6 @@
 ---
 import Picture from "./Picture.astro";
+import Logo from "./Logo.astro";
 import type { SiteImage } from "../data/images";
 
 type Props = {
@@ -41,7 +42,11 @@ const {
   </div>
   <div class="hero__content">
     {eyebrow && <p class="eyebrow hero__reveal">{eyebrow}</p>}
-    {brand && <p class="hero__brand hero__reveal">{brand}</p>}
+    {brand && (
+      <div class="hero__brand hero__reveal" aria-label={brand}>
+        <Logo variant="full" inverted align="start" class="hero__logo" />
+      </div>
+    )}
     <h1 class="display display--xl hero__reveal">{title}</h1>
     {lede && <p class="lede hero__reveal">{lede}</p>}
     {(primaryCta || secondaryCta) && (
