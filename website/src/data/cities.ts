@@ -15,11 +15,11 @@ export const cities: CityPage[] = [
     slug: "woodland-hills",
     name: "Woodland Hills",
     region: "San Fernando Valley",
-    title: "Marble & Quartzite Countertops in Woodland Hills | El Mencho Stoneworks LA",
+    title: "Marble & Quartzite Countertops in Woodland Hills | Valley Stone & Tile",
     description:
-      "Luxury slab stone fabrication and installation for Woodland Hills kitchens, baths, and feature walls. Free estimates from El Mencho Stoneworks LA.",
+      "Luxury slab stone fabrication and installation for Woodland Hills kitchens, baths, and feature walls. Free estimates from Valley Stone & Tile.",
     intro:
-      "Woodland Hills homeowners and designers call on El Mencho Stoneworks LA for marble, quartzite, and quartz that feel tailored to spacious Valley kitchens and spa-like primary baths. From Ventura Boulevard remodels to hillside estates, we fabricate and install with the same care Bossman Eddie brings to every job.",
+      "Woodland Hills homeowners and designers call on Valley Stone & Tile for marble, quartzite, and quartz that feel tailored to spacious Valley kitchens and spa-like primary baths. From Ventura Boulevard remodels to hillside estates, we fabricate and install with the same care Bossman Eddie brings to every job.",
     highlights: [
       "Kitchen islands and full-height slab backsplashes for open-plan Valley homes",
       "Bookmatched feature walls for primary bathrooms",
@@ -44,11 +44,11 @@ export const cities: CityPage[] = [
     slug: "calabasas",
     name: "Calabasas",
     region: "West Valley / Las Virgenes",
-    title: "Luxury Stone Fabrication in Calabasas | El Mencho Stoneworks LA",
+    title: "Luxury Stone Fabrication in Calabasas | Valley Stone & Tile",
     description:
-      "Custom marble, quartzite, and stone installation for Calabasas homes—islands, fireplaces, and feature walls by El Mencho Stoneworks LA.",
+      "Custom marble, quartzite, and stone installation for Calabasas homes—islands, fireplaces, and feature walls by Valley Stone & Tile.",
     intro:
-      "Calabasas residences often call for stone that holds its own next to architecture and views. El Mencho Stoneworks LA fabricates waterfall islands, fireplace surrounds, and bookmatched walls for hillside and gated-community homes throughout Calabasas.",
+      "Calabasas residences often call for stone that holds its own next to architecture and views. Valley Stone & Tile fabricates waterfall islands, fireplace surrounds, and bookmatched walls for hillside and gated-community homes throughout Calabasas.",
     highlights: [
       "Waterfall-edge islands matched to your slab selection",
       "Stone fireplace surrounds with mitered returns",
@@ -73,9 +73,9 @@ export const cities: CityPage[] = [
     slug: "hidden-hills",
     name: "Hidden Hills",
     region: "West Valley",
-    title: "Custom Slab Stone for Hidden Hills Homes | El Mencho Stoneworks LA",
+    title: "Custom Slab Stone for Hidden Hills Homes | Valley Stone & Tile",
     description:
-      "Discreet, high-end stone fabrication for Hidden Hills estates—marble feature walls, islands, and baths by El Mencho Stoneworks LA.",
+      "Discreet, high-end stone fabrication for Hidden Hills estates—marble feature walls, islands, and baths by Valley Stone & Tile.",
     intro:
       "Hidden Hills projects demand discretion and finish quality. We fabricate and install luxury slab stone for estate kitchens, primary suites, and private bars—treating every home with the care Bossman Eddie expects on his own jobs.",
     highlights: [
@@ -102,11 +102,11 @@ export const cities: CityPage[] = [
     slug: "bell-canyon",
     name: "Bell Canyon",
     region: "West Valley",
-    title: "Marble Countertops & Feature Walls in Bell Canyon | El Mencho Stoneworks LA",
+    title: "Marble Countertops & Feature Walls in Bell Canyon | Valley Stone & Tile",
     description:
-      "Craftsman stone installation for Bell Canyon homes—countertops, islands, and architectural slab features from El Mencho Stoneworks LA.",
+      "Craftsman stone installation for Bell Canyon homes—countertops, islands, and architectural slab features from Valley Stone & Tile.",
     intro:
-      "Bell Canyon’s custom homes reward materials that feel architectural. El Mencho Stoneworks LA brings marble, quartzite, and granite from slab selection through precision install for kitchens, baths, and living spaces.",
+      "Bell Canyon’s custom homes reward materials that feel architectural. Valley Stone & Tile brings marble, quartzite, and granite from slab selection through precision install for kitchens, baths, and living spaces.",
     highlights: [
       "Custom countertops with thoughtful edge profiles",
       "Bookmatched walls that become the room’s focal point",
@@ -131,11 +131,11 @@ export const cities: CityPage[] = [
     slug: "west-hills",
     name: "West Hills",
     region: "San Fernando Valley",
-    title: "Kitchen & Bath Stone in West Hills | El Mencho Stoneworks LA",
+    title: "Kitchen & Bath Stone in West Hills | Valley Stone & Tile",
     description:
-      "Valley-based luxury stone for West Hills kitchens and bathrooms—quartz, marble, and quartzite by El Mencho Stoneworks LA.",
+      "Valley-based luxury stone for West Hills kitchens and bathrooms—quartz, marble, and quartzite by Valley Stone & Tile.",
     intro:
-      "West Hills families remodeling kitchens and baths get a local fabricator who shows up with precision. El Mencho Stoneworks LA installs countertops, backsplashes, and vanities that elevate everyday rooms without fuss.",
+      "West Hills families remodeling kitchens and baths get a local fabricator who shows up with precision. Valley Stone & Tile installs countertops, backsplashes, and vanities that elevate everyday rooms without fuss.",
     highlights: [
       "Quartz and quartzite for busy family kitchens",
       "Matching slab backsplashes",
@@ -160,9 +160,9 @@ export const cities: CityPage[] = [
     slug: "tarzana",
     name: "Tarzana",
     region: "San Fernando Valley",
-    title: "Luxury Slab Installations in Tarzana | El Mencho Stoneworks LA",
+    title: "Luxury Slab Installations in Tarzana | Valley Stone & Tile",
     description:
-      "Marble islands, slab backsplashes, and custom stone for Tarzana homes by El Mencho Stoneworks LA.",
+      "Marble islands, slab backsplashes, and custom stone for Tarzana homes by Valley Stone & Tile.",
     intro:
       "Tarzana’s mix of ranch homes and modern remodels is a natural fit for slab stone. We fabricate kitchen islands, full-height backsplashes, and bath vanities for homeowners who want craftsmanship without the runaround.",
     highlights: [
@@ -189,11 +189,11 @@ export const cities: CityPage[] = [
     slug: "encino",
     name: "Encino",
     region: "San Fernando Valley",
-    title: "Marble & Quartzite in Encino | El Mencho Stoneworks LA",
+    title: "Marble & Quartzite in Encino | Valley Stone & Tile",
     description:
-      "Premium stone fabrication for Encino kitchens, baths, and feature walls. Talk to Bossman Eddie at El Mencho Stoneworks LA.",
+      "Premium stone fabrication for Encino kitchens, baths, and feature walls. Talk to Bossman Eddie at Valley Stone & Tile.",
     intro:
-      "Encino clients—from south-of-the-boulevard estates to north-side remodels—trust El Mencho Stoneworks LA for stone that reads as design, not commodity. We fabricate and install with clean seams, true miters, and respectful jobsite manners.",
+      "Encino clients—from south-of-the-boulevard estates to north-side remodels—trust Valley Stone & Tile for stone that reads as design, not commodity. We fabricate and install with clean seams, true miters, and respectful jobsite manners.",
     highlights: [
       "Statement islands and quiet perimeter counters",
       "Primary suite marble feature walls",
@@ -218,11 +218,11 @@ export const cities: CityPage[] = [
     slug: "sherman-oaks",
     name: "Sherman Oaks",
     region: "San Fernando Valley",
-    title: "Stone Countertops in Sherman Oaks | El Mencho Stoneworks LA",
+    title: "Stone Countertops in Sherman Oaks | Valley Stone & Tile",
     description:
-      "Custom marble, quartzite, and quartz fabrication for Sherman Oaks homes by El Mencho Stoneworks LA.",
+      "Custom marble, quartzite, and quartz fabrication for Sherman Oaks homes by Valley Stone & Tile.",
     intro:
-      "Sherman Oaks kitchens and baths benefit from a fabricator who knows Valley homes—older footprints, new open plans, and everything between. El Mencho Stoneworks LA delivers slab work that feels intentional in both.",
+      "Sherman Oaks kitchens and baths benefit from a fabricator who knows Valley homes—older footprints, new open plans, and everything between. Valley Stone & Tile delivers slab work that feels intentional in both.",
     highlights: [
       "Kitchen remodels with slab backsplashes",
       "Bathroom vanities and stone details",
@@ -246,9 +246,9 @@ export const cities: CityPage[] = [
     slug: "studio-city",
     name: "Studio City",
     region: "San Fernando Valley",
-    title: "Custom Stone for Studio City Homes | El Mencho Stoneworks LA",
+    title: "Custom Stone for Studio City Homes | Valley Stone & Tile",
     description:
-      "Luxury slab countertops, islands, and baths for Studio City—fabricated and installed by El Mencho Stoneworks LA.",
+      "Luxury slab countertops, islands, and baths for Studio City—fabricated and installed by Valley Stone & Tile.",
     intro:
       "Studio City’s creative homeowners and designers want stone with presence. We fabricate waterfall islands, bookmatched walls, and precise vanity tops for houses and remodels across the neighborhood.",
     highlights: [
@@ -275,11 +275,11 @@ export const cities: CityPage[] = [
     slug: "beverly-hills",
     name: "Beverly Hills",
     region: "Westside",
-    title: "Luxury Marble Installation in Beverly Hills | El Mencho Stoneworks LA",
+    title: "Luxury Marble Installation in Beverly Hills | Valley Stone & Tile",
     description:
-      "High-end marble, quartzite, and custom slab stone for Beverly Hills residences by El Mencho Stoneworks LA.",
+      "High-end marble, quartzite, and custom slab stone for Beverly Hills residences by Valley Stone & Tile.",
     intro:
-      "Beverly Hills projects set a high bar for finish. El Mencho Stoneworks LA fabricates and installs bookmatched feature walls, waterfall islands, and fireplace surrounds with the precision luxury homes require—and the personal accountability of Bossman Eddie.",
+      "Beverly Hills projects set a high bar for finish. Valley Stone & Tile fabricates and installs bookmatched feature walls, waterfall islands, and fireplace surrounds with the precision luxury homes require—and the personal accountability of Bossman Eddie.",
     highlights: [
       "Bookmatched marble feature walls",
       "Waterfall islands and full-height backsplashes",
@@ -304,11 +304,11 @@ export const cities: CityPage[] = [
     slug: "bel-air",
     name: "Bel Air",
     region: "Westside",
-    title: "Estate Stone Fabrication in Bel Air | El Mencho Stoneworks LA",
+    title: "Estate Stone Fabrication in Bel Air | Valley Stone & Tile",
     description:
-      "Custom slab stone for Bel Air estates—feature walls, islands, and fireplaces by El Mencho Stoneworks LA.",
+      "Custom slab stone for Bel Air estates—feature walls, islands, and fireplaces by Valley Stone & Tile.",
     intro:
-      "Bel Air architecture deserves stone that feels structural. From hillside kitchens to spa baths, El Mencho Stoneworks LA delivers fabricated slab work with clean miters, protected jobsites, and clear communication.",
+      "Bel Air architecture deserves stone that feels structural. From hillside kitchens to spa baths, Valley Stone & Tile delivers fabricated slab work with clean miters, protected jobsites, and clear communication.",
     highlights: [
       "Large-format kitchen and butler’s pantry stone",
       "Architectural fireplace surrounds",
@@ -333,11 +333,11 @@ export const cities: CityPage[] = [
     slug: "brentwood",
     name: "Brentwood",
     region: "Westside",
-    title: "Marble & Quartzite Countertops in Brentwood | El Mencho Stoneworks LA",
+    title: "Marble & Quartzite Countertops in Brentwood | Valley Stone & Tile",
     description:
-      "Premium stone fabrication and installation for Brentwood kitchens and baths by El Mencho Stoneworks LA.",
+      "Premium stone fabrication and installation for Brentwood kitchens and baths by Valley Stone & Tile.",
     intro:
-      "Brentwood homeowners remodeling classic and contemporary homes turn to El Mencho Stoneworks LA for slab countertops, islands, and baths that feel calm, precise, and lasting.",
+      "Brentwood homeowners remodeling classic and contemporary homes turn to Valley Stone & Tile for slab countertops, islands, and baths that feel calm, precise, and lasting.",
     highlights: [
       "Kitchen countertops and islands",
       "Full-height slab backsplashes",
@@ -362,11 +362,11 @@ export const cities: CityPage[] = [
     slug: "malibu",
     name: "Malibu",
     region: "Coastal",
-    title: "Coastal Luxury Stone in Malibu | El Mencho Stoneworks LA",
+    title: "Coastal Luxury Stone in Malibu | Valley Stone & Tile",
     description:
-      "Custom stone fabrication for Malibu homes—kitchens, baths, and select outdoor kitchens by El Mencho Stoneworks LA.",
+      "Custom stone fabrication for Malibu homes—kitchens, baths, and select outdoor kitchens by Valley Stone & Tile.",
     intro:
-      "Malibu homes ask for materials that feel as considered as the view. El Mencho Stoneworks LA fabricates interior slab kitchens and baths, with outdoor kitchen counters as a supporting specialty when the climate and design call for them.",
+      "Malibu homes ask for materials that feel as considered as the view. Valley Stone & Tile fabricates interior slab kitchens and baths, with outdoor kitchen counters as a supporting specialty when the climate and design call for them.",
     highlights: [
       "Interior luxury kitchens and baths",
       "Stone that pairs with coastal light and wood",
@@ -391,11 +391,11 @@ export const cities: CityPage[] = [
     slug: "los-angeles",
     name: "Los Angeles",
     region: "Greater LA",
-    title: "Luxury Stone Fabrication in Los Angeles | El Mencho Stoneworks LA",
+    title: "Luxury Stone Fabrication in Los Angeles | Valley Stone & Tile",
     description:
-      "Los Angeles marble, quartzite, and custom slab installation—kitchens, baths, fireplaces, and feature walls by El Mencho Stoneworks LA.",
+      "Los Angeles marble, quartzite, and custom slab installation—kitchens, baths, fireplaces, and feature walls by Valley Stone & Tile.",
     intro:
-      "Across Los Angeles—from the Valley to the Westside—El Mencho Stoneworks LA fabricates and installs high-end interior slab stone. Luxury homeowners, designers, architects, and builders work with Bossman Eddie’s team for craftsmanship they can trust.",
+      "Across Los Angeles—from the Valley to the Westside—Valley Stone & Tile fabricates and installs high-end interior slab stone. Luxury homeowners, designers, architects, and builders work with Bossman Eddie’s team for craftsmanship they can trust.",
     highlights: [
       "Citywide service with Valley-based roots",
       "Residential and select commercial stone",

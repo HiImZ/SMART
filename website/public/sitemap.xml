@@ -1,107 +1,107 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://el-mencho-stoneworks.example/</loc>
+    <loc>https://mencho-stone.apps.grok.bot/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://el-mencho-stoneworks.example/services/</loc>
+    <loc>https://mencho-stone.apps.grok.bot/services/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://el-mencho-stoneworks.example/projects/</loc>
+    <loc>https://mencho-stone.apps.grok.bot/projects/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://el-mencho-stoneworks.example/about/</loc>
+    <loc>https://mencho-stone.apps.grok.bot/about/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://el-mencho-stoneworks.example/service-areas/</loc>
+    <loc>https://mencho-stone.apps.grok.bot/service-areas/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://el-mencho-stoneworks.example/faq/</loc>
+    <loc>https://mencho-stone.apps.grok.bot/faq/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://el-mencho-stoneworks.example/contact/</loc>
+    <loc>https://mencho-stone.apps.grok.bot/contact/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://el-mencho-stoneworks.example/service-areas/woodland-hills/</loc>
+    <loc>https://mencho-stone.apps.grok.bot/service-areas/woodland-hills/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://el-mencho-stoneworks.example/service-areas/calabasas/</loc>
+    <loc>https://mencho-stone.apps.grok.bot/service-areas/calabasas/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://el-mencho-stoneworks.example/service-areas/hidden-hills/</loc>
+    <loc>https://mencho-stone.apps.grok.bot/service-areas/hidden-hills/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://el-mencho-stoneworks.example/service-areas/bell-canyon/</loc>
+    <loc>https://mencho-stone.apps.grok.bot/service-areas/bell-canyon/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://el-mencho-stoneworks.example/service-areas/west-hills/</loc>
+    <loc>https://mencho-stone.apps.grok.bot/service-areas/west-hills/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://el-mencho-stoneworks.example/service-areas/tarzana/</loc>
+    <loc>https://mencho-stone.apps.grok.bot/service-areas/tarzana/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://el-mencho-stoneworks.example/service-areas/encino/</loc>
+    <loc>https://mencho-stone.apps.grok.bot/service-areas/encino/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://el-mencho-stoneworks.example/service-areas/sherman-oaks/</loc>
+    <loc>https://mencho-stone.apps.grok.bot/service-areas/sherman-oaks/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://el-mencho-stoneworks.example/service-areas/studio-city/</loc>
+    <loc>https://mencho-stone.apps.grok.bot/service-areas/studio-city/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://el-mencho-stoneworks.example/service-areas/beverly-hills/</loc>
+    <loc>https://mencho-stone.apps.grok.bot/service-areas/beverly-hills/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://el-mencho-stoneworks.example/service-areas/bel-air/</loc>
+    <loc>https://mencho-stone.apps.grok.bot/service-areas/bel-air/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://el-mencho-stoneworks.example/service-areas/brentwood/</loc>
+    <loc>https://mencho-stone.apps.grok.bot/service-areas/brentwood/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://el-mencho-stoneworks.example/service-areas/malibu/</loc>
+    <loc>https://mencho-stone.apps.grok.bot/service-areas/malibu/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://el-mencho-stoneworks.example/service-areas/los-angeles/</loc>
+    <loc>https://mencho-stone.apps.grok.bot/service-areas/los-angeles/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

@@ -1,5 +1,6 @@
 ---
 import { siteConfig } from "../../site.config";
+import Logo from "./Logo.astro";
 
 const path = Astro.url.pathname;
 
@@ -22,11 +23,7 @@ function isCurrent(href: string) {
 <header class="site-header" data-header>
   <div class="container site-header__inner">
     <a class="wordmark" href="/" aria-label={`${siteConfig.businessName} home`}>
-      <span class="wordmark__primary">
-        <span class="wordmark__full">El Mencho</span>
-        <span class="wordmark__short">{siteConfig.shortName}</span>
-      </span>
-      <span class="wordmark__secondary">Stoneworks LA</span>
+      <Logo variant="full" />
     </a>
 
     <nav class="nav-desktop" aria-label="Primary">
@@ -57,9 +54,8 @@ function isCurrent(href: string) {
 
 <div class="mobile-nav" id="mobile-nav" data-mobile-nav>
   <div class="mobile-nav__top">
-    <a class="wordmark" href="/">
-      <span class="wordmark__primary">{siteConfig.shortName}</span>
-      <span class="wordmark__secondary">Stoneworks LA</span>
+    <a class="wordmark" href="/" aria-label={`${siteConfig.businessName} home`}>
+      <Logo variant="compact" />
     </a>
     <button class="menu-toggle" type="button" data-menu-close aria-label="Close menu">
       <span class="menu-toggle__bars" aria-hidden="true">
@@ -92,15 +88,11 @@ function isCurrent(href: string) {
     white-space: nowrap;
     border: 0;
   }
-  .wordmark__short {
-    display: none;
+  .wordmark {
+    text-decoration: none;
+    color: inherit;
   }
-  @media (max-width: 420px) {
-    .wordmark__full {
-      display: none;
-    }
-    .wordmark__short {
-      display: inline;
-    }
+  .wordmark:hover {
+    color: inherit;
   }
 </style>

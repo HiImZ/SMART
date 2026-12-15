@@ -1,6 +1,6 @@
-# El Mencho Stoneworks LA
+# Valley Stone & Tile
 
-Premium marketing website for **El Mencho Stoneworks LA** — luxury slab stone fabrication and installation across the San Fernando Valley, Los Angeles, and Beverly Hills.
+Premium marketing website for **Valley Stone & Tile** — luxury slab stone fabrication and installation across the San Fernando Valley, Los Angeles, and Beverly Hills.
 
 ## Stack
 

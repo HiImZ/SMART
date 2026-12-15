@@ -1,0 +1,114 @@
+---
+type Props = {
+  variant?: "full" | "compact" | "mark";
+  inverted?: boolean;
+  class?: string;
+};
+
+const { variant = "full", inverted = false, class: className = "" } = Astro.props;
+const ink = inverted ? "#F7F4EF" : "#141414";
+const bronze = "#B08D57";
+---
+
+{
+  variant === "mark" ? (
+    <svg class:list={["logo-mark", className]} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <path
+        d="M24 6 L38 22 L24 42 L10 22 Z"
+        fill="none"
+        stroke={bronze}
+        stroke-width="2.2"
+        stroke-linejoin="round"
+      ></path>
+      <path d="M10 22 H38" stroke={bronze} stroke-width="1.6"></path>
+      <path d="M24 6 V42" stroke={bronze} stroke-width="1.2" opacity="0.7"></path>
+    </svg>
+  ) : (
+    <span class:list={["brand-logo", `brand-logo--${variant}`, className]}>
+      <svg class="brand-logo__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <path
+          d="M24 6 L38 22 L24 42 L10 22 Z"
+          fill="none"
+          stroke={bronze}
+          stroke-width="2.2"
+          stroke-linejoin="round"
+        ></path>
+        <path d="M10 22 H38" stroke={bronze} stroke-width="1.6"></path>
+        <path d="M24 6 V42" stroke={bronze} stroke-width="1.2" opacity="0.7"></path>
+      </svg>
+      <span class="brand-logo__text">
+        <span class="brand-logo__name" style={`color:${ink}`}>Valley</span>
+        <span class="brand-logo__rule" aria-hidden="true">
+          <span class="brand-logo__line"></span>
+          <span class="brand-logo__diamond"></span>
+          <span class="brand-logo__line"></span>
+        </span>
+        <span class="brand-logo__sub" style={`color:${ink}`}>Stone &amp; Tile</span>
+      </span>
+    </span>
+  )
+}
+
+<style>
+  .brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    line-height: 1;
+  }
+  .brand-logo__mark {
+    width: 2rem;
+    height: 2rem;
+    flex: 0 0 auto;
+  }
+  .brand-logo--compact .brand-logo__mark {
+    width: 1.65rem;
+    height: 1.65rem;
+  }
+  .brand-logo__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+  }
+  .brand-logo__name {
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 1.15rem + 0.9vw, 1.85rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .brand-logo--compact .brand-logo__name {
+    font-size: 1.35rem;
+  }
+  .brand-logo__rule {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    width: 100%;
+    max-width: 9.5rem;
+  }
+  .brand-logo__line {
+    flex: 1;
+    height: 1px;
+    background: #b08d57;
+  }
+  .brand-logo__diamond {
+    width: 0.42rem;
+    height: 0.42rem;
+    border: 1px solid #b08d57;
+    transform: rotate(45deg);
+    flex: 0 0 auto;
+  }
+  .brand-logo__sub {
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .logo-mark {
+    width: 1.75rem;
+    height: 1.75rem;
+    display: block;
+  }
+</style>
