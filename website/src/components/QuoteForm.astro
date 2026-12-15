@@ -14,35 +14,35 @@ const { variant = "light", prefillService = "", id = "quote-form" } = Astro.prop
 const serviceOptions = services.map((s) => s.shortTitle);
 const isDark = variant === "dark";
 const steps = [
-  { key: "contact", label: "Contact" },
+  { key: "reach", label: "Reach you" },
   { key: "project", label: "Project" },
-  { key: "details", label: "Details" },
 ];
 ---
 
 <form
-  class={`form form--upgrade${isDark ? " form--dark" : ""}`}
+  class={`form form--upgrade form--lean${isDark ? " form--dark" : ""}`}
   id={id}
   data-quote-form
   data-form-upgrade
+  data-total-steps="2"
   data-demo-mode={siteConfig.formDemoMode ? "true" : "false"}
   data-endpoint={siteConfig.formEndpoint}
   novalidate
 >
   <div class="form-success" data-form-success tabindex="-1">
     <p class="eyebrow">Request received</p>
-    <h3 class="display display--md" style="font-size: 2rem;">Thank you — we’ll be in touch.</h3>
+    <h3 class="display display--md" style="font-size: 2rem;">Got it — we’ll call or text soon.</h3>
     <p class="lede" style={isDark ? "color: rgba(255,255,255,0.8)" : undefined}>
       {
         siteConfig.formDemoMode
-          ? "Demo mode: your message wasn’t sent to a live inbox yet. When the form endpoint is connected in site.config, submissions will go straight to the shop."
-          : "Someone from the team — often Bossman Eddie — will follow up shortly."
+          ? "Demo mode: not sent to a live inbox yet. Connect formEndpoint in site.config to go live."
+          : "Bossman Eddie or the team will follow up with next steps."
       }
     </p>
   </div>
 
   <div class="form__fields">
-    <div class="form-progress" aria-label="Estimate request progress">
+    <div class="form-progress" aria-label="Estimate progress">
       <ol class="form-progress__track">
         {
           steps.map((step, index) => (
@@ -58,19 +58,19 @@ const steps = [
         }
       </ol>
       <p class="form-progress__status" data-progress-status aria-live="polite">
-        Step 1 of 3: Contact
+        Step 1 of 2 — how we reach you
       </p>
     </div>
 
-    <!-- Step 1: Contact -->
+    <!-- Step 1: Contact (minimal) -->
     <section
       class="form-panel is-active"
       data-form-panel
       data-step="1"
       aria-labelledby={`${id}-step-1-title`}
     >
-      <h3 class="form-panel__title" id={`${id}-step-1-title`}>How can we reach you?</h3>
-      <p class="form-panel__hint">We’ll follow up personally — usually the same day.</p>
+      <h3 class="form-panel__title" id={`${id}-step-1-title`}>Quick contact</h3>
+      <p class="form-panel__hint">Name + phone is enough. We’ll text if that’s easier.</p>
       <div class="form__grid">
         <div class="field">
           <label for={`${id}-name`}>Name</label>
@@ -82,23 +82,32 @@ const steps = [
           <input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" inputmode="tel" required />
           <span class="error" role="alert">Please enter a phone number.</span>
         </div>
-        <div class="field">
-          <label for={`${id}-email`}>Email</label>
-          <input id={`${id}-email`} name="email" type="email" autocomplete="email" required />
-          <span class="error" role="alert">Please enter a valid email.</span>
+        <div class="field field--full">
+          <span class="field-label" id={`${id}-pref-label`}>Best way to reach you</span>
+          <div class="choice-row" role="radiogroup" aria-labelledby={`${id}-pref-label`}>
+            <label class="choice-chip">
+              <input type="radio" name="preferredContact" value="Text" checked />
+              <span>Text</span>
+            </label>
+            <label class="choice-chip">
+              <input type="radio" name="preferredContact" value="Phone" />
+              <span>Call</span>
+            </label>
+            <label class="choice-chip">
+              <input type="radio" name="preferredContact" value="Email" />
+              <span>Email</span>
+            </label>
+          </div>
         </div>
-        <div class="field">
-          <label for={`${id}-contact`}>Preferred contact</label>
-          <select id={`${id}-contact`} name="preferredContact" required>
-            <option value="Phone">Phone</option>
-            <option value="Text">Text</option>
-            <option value="Email">Email</option>
-          </select>
+        <div class="field field--full field--optional" data-email-field hidden>
+          <label for={`${id}-email`}>Email</label>
+          <input id={`${id}-email`} name="email" type="email" autocomplete="email" />
+          <span class="error" role="alert">Please enter a valid email.</span>
         </div>
       </div>
     </section>
 
-    <!-- Step 2: Project -->
+    <!-- Step 2: Project (high-signal fields) -->
     <section
       class="form-panel"
       data-form-panel
@@ -107,8 +116,33 @@ const steps = [
       aria-hidden="true"
       aria-labelledby={`${id}-step-2-title`}
     >
-      <h3 class="form-panel__title" id={`${id}-step-2-title`}>What’s the project?</h3>
-      <p class="form-panel__hint">A little context helps us prepare the right estimate.</p>
+      <h3 class="form-panel__title" id={`${id}-step-2-title`}>What’s the job?</h3>
+      <p class="form-panel__hint">Tap a service, then add anything that helps us quote accurately.</p>
+
+      <div class="field field--full">
+        <span class="field-label" id={`${id}-service-label`}>Service</span>
+        <input type="hidden" name="service" id={`${id}-service`} value={prefillService || ""} required data-service-value />
+        <div class="choice-row choice-row--wrap" role="group" aria-labelledby={`${id}-service-label`}>
+          {
+            serviceOptions.map((s) => (
+              <button
+                type="button"
+                class={`choice-chip choice-chip--btn${prefillService === s ? " is-selected" : ""}`}
+                data-service-chip
+                data-value={s}
+                aria-pressed={prefillService === s ? "true" : "false"}
+              >
+                {s}
+              </button>
+            ))
+          }
+          <button type="button" class="choice-chip choice-chip--btn" data-service-chip data-value="Not sure yet" aria-pressed="false">
+            Not sure yet
+          </button>
+        </div>
+        <span class="error" role="alert">Please choose a service.</span>
+      </div>
+
       <div class="form__grid">
         <div class="field">
           <label for={`${id}-city`}>City</label>
@@ -120,47 +154,27 @@ const steps = [
           <span class="error" role="alert">Please select a city.</span>
         </div>
         <div class="field">
-          <label for={`${id}-service`}>Service</label>
-          <select id={`${id}-service`} name="service" required>
-            <option value="">Select a service</option>
-            {
-              serviceOptions.map((s) => (
-                <option value={s} selected={prefillService === s || undefined}>
-                  {s}
-                </option>
-              ))
-            }
-            <option value="Not sure yet">Not sure yet</option>
+          <label for={`${id}-timing`}>Timing</label>
+          <select id={`${id}-timing`} name="timing">
+            <option value="">Whenever works</option>
+            <option value="ASAP">ASAP</option>
+            <option value="1-3 months">1–3 months</option>
+            <option value="Planning / exploring">Planning / exploring</option>
           </select>
-          <span class="error" role="alert">Please select a service.</span>
         </div>
-      </div>
-    </section>
-
-    <!-- Step 3: Details + photo -->
-    <section
-      class="form-panel"
-      data-form-panel
-      data-step="3"
-      hidden
-      aria-hidden="true"
-      aria-labelledby={`${id}-step-3-title`}
-    >
-      <h3 class="form-panel__title" id={`${id}-step-3-title`}>Share a few details</h3>
-      <p class="form-panel__hint">Photos of the space or slabs you love make estimates faster and more accurate.</p>
-      <div class="form__grid">
         <div class="field field--full">
-          <label for={`${id}-details`}>Project details</label>
+          <label for={`${id}-details`}>Project notes</label>
           <textarea
             id={`${id}-details`}
             name="details"
             required
-            placeholder="Kitchen island, primary bath wall, fireplace — share what you’re planning."
+            rows="4"
+            placeholder="Ex: kitchen island + backsplash, ~12 ft, love Calacatta, cabinets install mid-March. Or send room photos."
           ></textarea>
-          <span class="error" role="alert">Please share a short project description.</span>
+          <span class="error" role="alert">Add a short note so we can estimate faster.</span>
         </div>
         <div class="field field--full">
-          <label for={`${id}-photo`} id={`${id}-photo-label`}>Optional photo</label>
+          <label for={`${id}-photo`} id={`${id}-photo-label`}>Photo (optional but helpful)</label>
           <div class="photo-drop" data-photo-drop>
             <div
               class="photo-drop__zone"
@@ -168,21 +182,11 @@ const steps = [
               role="button"
               tabindex="0"
               aria-labelledby={`${id}-photo-label`}
-              aria-describedby={`${id}-photo-help`}
             >
-              <span class="photo-drop__title">Tap to add a photo</span>
-              <p class="photo-drop__subtitle" id={`${id}-photo-help`}>
-                Or drag an image here. Photos help us size the job before we call.
-              </p>
+              <span class="photo-drop__title">Add a photo of the space or slab</span>
+              <p class="photo-drop__subtitle">One clear shot beats a long description.</p>
             </div>
-            <input
-              class="photo-drop__input"
-              id={`${id}-photo`}
-              name="photo"
-              type="file"
-              accept="image/*"
-              data-photo-input
-            />
+            <input class="photo-drop__input" id={`${id}-photo`} name="photo" type="file" accept="image/*" data-photo-input />
             <div class="photo-drop__preview" data-photo-preview>
               <img class="photo-drop__thumb" data-photo-thumb alt="" hidden />
               <div class="photo-drop__meta">
@@ -198,31 +202,20 @@ const steps = [
 
     <div class="form-nav">
       <div class="form-nav__row">
-        <button
-          type="button"
-          class={`btn ${isDark ? "btn--ghost" : "btn--outline"}`}
-          data-form-back
-          hidden
-          aria-hidden="true"
-        >
+        <button type="button" class={`btn ${isDark ? "btn--ghost" : "btn--outline"}`} data-form-back hidden aria-hidden="true">
           Back
         </button>
         <button type="button" class={`btn ${isDark ? "btn--bronze" : "btn--primary"}`} data-form-next>
           Continue
         </button>
-        <button
-          type="submit"
-          class={`btn ${isDark ? "btn--bronze" : "btn--primary"}`}
-          data-form-submit
-          hidden
-        >
-          Request Free Estimate
+        <button type="submit" class={`btn ${isDark ? "btn--bronze" : "btn--primary"}`} data-form-submit hidden>
+          Send estimate request
         </button>
-        <a class={`btn ${isDark ? "btn--ghost" : "btn--outline"}`} href={`tel:${siteConfig.phoneTel}`}>
-          Call {siteConfig.phoneDisplay}
+        <a class={`btn ${isDark ? "btn--ghost" : "btn--outline"} form-nav__call`} href={`tel:${siteConfig.phoneTel}`}>
+          Call
         </a>
       </div>
-      <p class="form-nav__note">Prefer to talk? Text or call Bossman Eddie directly.</p>
+      <p class="form-nav__note">Or text Bossman Eddie anytime.</p>
     </div>
   </div>
 </form>

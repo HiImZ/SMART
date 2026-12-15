@@ -9,7 +9,9 @@
   };
 
   const fieldControl = (field) =>
-    field.querySelector("input:not([type='file']):not([type='hidden']), select, textarea");
+    field.querySelector(
+      "input:not([type='file']):not([type='hidden']):not([type='radio']):not([type='checkbox']), select, textarea, input[data-service-value]",
+    );
 
   const setFieldValidity = (field, ok) => {
     field.classList.toggle("is-invalid", !ok);
@@ -21,8 +23,25 @@
   };
 
   const validateField = (field, { showEmpty = true } = {}) => {
+    const serviceInput = field.querySelector("[data-service-value]");
+    if (serviceInput instanceof HTMLInputElement) {
+      const ok = Boolean(serviceInput.value);
+      if (!showEmpty && !serviceInput.value) {
+        field.classList.remove("is-invalid", "is-valid");
+        return true;
+      }
+      setFieldValidity(field, ok);
+      return ok;
+    }
+
     const control = fieldControl(field);
-    if (!(control instanceof HTMLInputElement || control instanceof HTMLSelectElement || control instanceof HTMLTextAreaElement)) {
+    if (
+      !(
+        control instanceof HTMLInputElement ||
+        control instanceof HTMLSelectElement ||
+        control instanceof HTMLTextAreaElement
+      )
+    ) {
       return true;
     }
     if (!showEmpty && !control.value) {
@@ -39,14 +58,67 @@
     let valid = true;
     let firstInvalid = null;
     panel.querySelectorAll(".field").forEach((field) => {
+      if (field.hasAttribute("hidden")) return;
       const ok = validateField(field, { showEmpty: true });
       if (!ok) {
         valid = false;
-        if (!firstInvalid) firstInvalid = fieldControl(field);
+        if (!firstInvalid) {
+          const serviceChip = field.querySelector("[data-service-chip]");
+          firstInvalid = serviceChip || fieldControl(field);
+        }
       }
     });
     if (firstInvalid instanceof HTMLElement) firstInvalid.focus();
     return valid;
+  };
+
+  const initServiceChips = (form) => {
+    const chips = [...form.querySelectorAll("[data-service-chip]")];
+    const valueInput = form.querySelector("[data-service-value]");
+    if (!chips.length || !(valueInput instanceof HTMLInputElement)) return;
+
+    const sync = (value) => {
+      valueInput.value = value;
+      chips.forEach((chip) => {
+        const selected = chip.getAttribute("data-value") === value;
+        chip.classList.toggle("is-selected", selected);
+        chip.setAttribute("aria-pressed", selected ? "true" : "false");
+      });
+      const field = valueInput.closest(".field");
+      if (field) validateField(field, { showEmpty: Boolean(value) });
+    };
+
+    if (valueInput.value) sync(valueInput.value);
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const value = chip.getAttribute("data-value") || "";
+        sync(value);
+      });
+    });
+  };
+
+  const initContactPreference = (form) => {
+    const radios = [...form.querySelectorAll('input[name="preferredContact"]')];
+    const emailField = form.querySelector("[data-email-field]");
+    const emailInput = emailField?.querySelector('input[type="email"]');
+    if (!radios.length || !(emailField instanceof HTMLElement)) return;
+
+    const sync = () => {
+      const selected = radios.find((r) => r instanceof HTMLInputElement && r.checked);
+      const wantsEmail = selected instanceof HTMLInputElement && selected.value === "Email";
+      emailField.hidden = !wantsEmail;
+      if (emailInput instanceof HTMLInputElement) {
+        emailInput.required = wantsEmail;
+        if (!wantsEmail) {
+          emailField.classList.remove("is-invalid", "is-valid");
+          emailInput.removeAttribute("aria-invalid");
+        }
+      }
+    };
+
+    radios.forEach((radio) => radio.addEventListener("change", sync));
+    sync();
   };
 
   const initPhotoDrop = (form) => {
@@ -188,7 +260,9 @@
         submitBtn.hidden = current !== total - 1;
       }
 
-      const label = steps[current]?.querySelector(".form-progress__label")?.textContent?.trim() || `Step ${current + 1}`;
+      const label =
+        steps[current]?.querySelector(".form-progress__label")?.textContent?.trim() ||
+        `Step ${current + 1}`;
       announce(`Step ${current + 1} of ${total}: ${label}`);
 
       if (focus) {
@@ -209,8 +283,10 @@
 
     form.querySelectorAll(".field").forEach((field) => {
       const control = fieldControl(field);
-      if (!control) return;
-      control.addEventListener("blur", () => validateField(field, { showEmpty: Boolean(control.value) || control.required }));
+      if (!control || control.hasAttribute("data-service-value")) return;
+      control.addEventListener("blur", () =>
+        validateField(field, { showEmpty: Boolean(control.value) || control.required }),
+      );
       control.addEventListener("input", () => {
         if (field.classList.contains("is-invalid") || control.value) {
           validateField(field, { showEmpty: false });
@@ -242,7 +318,6 @@
       true,
     );
 
-    // Take over submit so we can show loading + keep demo/endpoint behavior without racing main.js
     form.addEventListener(
       "submit",
       async (e) => {
@@ -295,6 +370,8 @@
       true,
     );
 
+    initServiceChips(form);
+    initContactPreference(form);
     initPhotoDrop(form);
     setStep(0, { focus: false });
   };

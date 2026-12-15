@@ -2,10 +2,16 @@
 type Props = {
   variant?: "full" | "compact" | "mark";
   inverted?: boolean;
+  align?: "center" | "start";
   class?: string;
 };
 
-const { variant = "full", inverted = false, class: className = "" } = Astro.props;
+const {
+  variant = "full",
+  inverted = false,
+  align = "center",
+  class: className = "",
+} = Astro.props;
 const ink = inverted ? "#F7F4EF" : "#141414";
 const bronze = "#B08D57";
 ---
@@ -24,9 +30,9 @@ const bronze = "#B08D57";
       <path d="M24 6 V42" stroke={bronze} stroke-width="1.2" opacity="0.7"></path>
     </svg>
   ) : (
-    <span class:list={["brand-logo", `brand-logo--${variant}`, className]}>
+    <span class:list={["brand-logo", `brand-logo--${variant}`, align === "start" && "brand-logo--start", className]}>
       <span class="brand-logo__text">
-        <span class="brand-logo__name" style={`color:${ink}`}>Valley</span>
+        <span class="brand-logo__name" style={`color:${ink}`}>Valley&rsquo;s Best</span>
         <span class="brand-logo__rule" aria-hidden="true">
           <span class="brand-logo__line"></span>
           <svg class="brand-logo__facet" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
@@ -36,7 +42,7 @@ const bronze = "#B08D57";
           </svg>
           <span class="brand-logo__line"></span>
         </span>
-        <span class="brand-logo__sub" style={`color:${ink}`}>Stone &amp; Tile</span>
+        <span class="brand-logo__sub" style={`color:${bronze}`}>Marble</span>
       </span>
     </span>
   )
@@ -53,23 +59,27 @@ const bronze = "#B08D57";
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.2rem;
+    gap: 0.18rem;
+  }
+  .brand-logo--start .brand-logo__text {
+    align-items: flex-start;
   }
   .brand-logo__name {
     font-family: var(--font-display);
-    font-size: clamp(1.55rem, 1.2rem + 1vw, 2rem);
+    font-size: clamp(1.35rem, 1.05rem + 0.9vw, 1.75rem);
     font-weight: 600;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
   }
   .brand-logo--compact .brand-logo__name {
-    font-size: 1.4rem;
+    font-size: 1.2rem;
   }
   .brand-logo__rule {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.35rem;
     width: 100%;
-    min-width: 7.5rem;
+    min-width: 8.5rem;
   }
   .brand-logo__line {
     flex: 1;
@@ -77,15 +87,15 @@ const bronze = "#B08D57";
     background: #b08d57;
   }
   .brand-logo__facet {
-    width: 0.7rem;
-    height: 0.7rem;
+    width: 0.65rem;
+    height: 0.65rem;
     flex: 0 0 auto;
   }
   .brand-logo__sub {
     font-family: var(--font-body);
-    font-size: 0.62rem;
-    font-weight: 600;
-    letter-spacing: 0.22em;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
     text-transform: uppercase;
   }
   .logo-mark {

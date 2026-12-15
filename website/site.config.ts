@@ -1,11 +1,12 @@
 /**
- * Valley Stone & Tile — single place to fill real business details.
+ * Valley's Best Marble — single place to fill real business details.
  * Update these placeholders once; they flow through the site, schema, and CTAs.
  */
 export const siteConfig = {
-  businessName: "Valley Stone & Tile",
-  shortName: "Valley Stone",
-  legalName: "Valley Stone and Tile",
+  businessName: "Valley's Best Marble",
+  shortName: "Valley's Best",
+  legalName: "Valley's Best Marble",
+  domain: "valleysbestmarble.com",
   tagline: "Luxury stone, installed by craftsmen.",
   owner: "Bossman Eddie",
   founderName: "Bossman Eddie",
@@ -14,7 +15,7 @@ export const siteConfig = {
   phoneDisplay: "(818) XXX-XXXX",
   phoneTel: "+1818XXXXXXX",
   phoneSms: "+1818XXXXXXX",
-  email: "hello@valleystoneandtile.example",
+  email: "hello@valleysbestmarble.com",
 
   // Address / license placeholders
   streetAddress: "[Street Address]",

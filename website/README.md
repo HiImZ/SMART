@@ -1,6 +1,6 @@
-# Valley Stone & Tile
+# Valley's Best Marble
 
-Premium marketing website for **Valley Stone & Tile** — luxury slab stone fabrication and installation across the San Fernando Valley, Los Angeles, and Beverly Hills.
+Premium marketing website for **Valley's Best Marble** — luxury slab stone fabrication and installation across the San Fernando Valley, Los Angeles, and Beverly Hills.
 
 ## Stack
 
